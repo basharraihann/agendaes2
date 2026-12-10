@@ -11,7 +11,7 @@ const ROLE = {
     admin: { label: 'Administrator', icon: 'settings', badge: 'bg-slate-900 text-white ring-slate-900', hint: 'Mengelola unit, pejabat, dan akun.' },
     sesmenko: { label: 'TU Sesmenko', icon: 'users', badge: 'bg-violet-50 text-violet-700 ring-violet-200', hint: 'Menjadwalkan rapat lintas unit.' },
     viewer: { label: 'Pemantau', icon: 'eye', badge: 'bg-sky-50 text-sky-700 ring-sky-200', hint: 'Hanya melihat dashboard & kalender.' },
-    tu: { label: 'TU unit', icon: 'edit', badge: 'bg-brand-50 text-brand-700 ring-brand-200', hint: 'Mengisi agenda pimpinan unitnya.' },
+    tu: { label: 'TU unit', icon: 'edit', badge: 'bg-brand-50 text-brand-700 ring-brand-200', hint: 'Mengisi agenda Eselon 2 unitnya.' },
 };
 const roleOf = (k) => ROLE[k] ?? { label: k, icon: 'users', badge: 'bg-slate-100 text-slate-600 ring-slate-200', hint: '' };
 

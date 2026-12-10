@@ -137,7 +137,7 @@ function UnitForm({ unit, open, onClose }) {
                         <TextField label="Urutan" type="number" optional value={d.sort_order} error={form.errors.sort_order} onChange={(e) => form.setData('sort_order', e.target.value)} />
                     </div>
                     <TextField label="Nama lengkap" optional placeholder="Biro Manajemen Kinerja, Data, dan Informasi" value={d.full_name ?? ''} error={form.errors.full_name} onChange={(e) => form.setData('full_name', e.target.value)} />
-                    <TextField label="Sebutan pimpinan" required hint="Contoh: Karo, Inspektur" value={d.leader_title} error={form.errors.leader_title} onChange={(e) => form.setData('leader_title', e.target.value)} />
+                    <TextField label="Sebutan Eselon 2" required hint="Contoh: Karo, Inspektur" value={d.leader_title} error={form.errors.leader_title} onChange={(e) => form.setData('leader_title', e.target.value)} />
                 </FormSection>
 
                 <FormSection title="Pejabat yang menjabat" icon="users">

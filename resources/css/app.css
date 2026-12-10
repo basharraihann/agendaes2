@@ -13,11 +13,14 @@
     --color-brand-50: #eff6ff;
     --color-brand-100: #dbeafe;
     --color-brand-200: #bfdbfe;
-    --color-brand-500: #3b82f6;
-    --color-brand-600: #2563eb;
-    --color-brand-700: #1d4ed8;
-    --color-brand-800: #1e40af;
-    --color-brand-900: #1e3a8a;
+    /* Biru tua elegan (navy → royal blue), mengikuti kepala halaman masuk */
+    --color-brand-300: #93c5fd;
+    --color-brand-400: #3b82f6;
+    --color-brand-500: #2563eb;
+    --color-brand-600: #1e40af;
+    --color-brand-700: #1e3a8a;
+    --color-brand-800: #172554;
+    --color-brand-900: #0f1b3d;
     --color-accent-50: #fff7ed;
     --color-accent-100: #ffedd5;
     --color-accent-200: #fed7aa;
@@ -33,10 +36,11 @@ html, body { background: var(--color-canvas); color: #0f172a; -webkit-tap-highli
     input, select, textarea, button { font: inherit; }
 }
 .tabular { font-variant-numeric: tabular-nums; }
-:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #1e40af; outline-offset: 2px; }
 
-/* Gradasi menu aktif (biru → indigo) dan aksen (amber → oranye), sama seperti SPJ */
-.bg-brand-gradient { background-image: linear-gradient(to right, #2563eb, #4f46e5); }
+/* Gradasi biru tua → biru (menu aktif, ikon, panel besar) dan aksen (amber → oranye) */
+.bg-brand-gradient { background-image: linear-gradient(135deg, #172554 0%, #1e40af 55%, #2563eb 100%); }
+.bg-navy { background-image: linear-gradient(155deg, #172554 0%, #1e40af 48%, #2563eb 100%); background-color: #1e40af; }
 .bg-accent-gradient { background-image: linear-gradient(135deg, #fbbf24, #f97316); }
 .shadow-soft { box-shadow: 0 1px 2px rgb(15 23 42 / .04), 0 4px 16px -8px rgb(15 23 42 / .08); }
 
@@ -69,6 +73,10 @@ html, body { background: var(--color-canvas); color: #0f172a; -webkit-tap-highli
 .seg button { padding: .3rem .7rem; border-radius: .5rem; font-size: .65rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #64748b; transition: color .15s, background .15s; }
 .seg button:hover { color: #0f172a; }
 .seg button.aktif { background: #ea580c; color: #fff; }
+@media (max-width: 639px) {
+    .seg.seg-full { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+    .seg.seg-full button { padding: .4rem .25rem; }
+}
 
 #kal {
     --fc-border-color: #eef2f7; --fc-today-bg-color: #f8fbff; --fc-page-bg-color: #fff;
@@ -83,15 +91,15 @@ html, body { background: var(--color-canvas); color: #0f172a; -webkit-tap-highli
 .dh-n { font-size: .6rem; color: #64748b; font-weight: 600; }
 .dh-d { font-size: .95rem; font-weight: 700; color: #0f172a; line-height: 1.15; text-transform: none; letter-spacing: 0; }
 #kal .fc-day-today .dh { background: #dbeafe; }
-#kal .fc-day-today .dh-n, #kal .fc-day-today .dh-d { color: #1d4ed8; }
+#kal .fc-day-today .dh-n, #kal .fc-day-today .dh-d { color: #1e40af; }
 
 /* Bulan */
 #kal .fc-daygrid-day-frame { min-height: 76px; }
 #kal .fc-daygrid-day-top { justify-content: center; }
 #kal .fc-daygrid-day-number { font-size: .8rem; font-weight: 600; color: #1e293b; padding: .3rem 0 .1rem; font-variant-numeric: tabular-nums; }
 #kal .fc-day-other .fc-daygrid-day-number { color: #cbd5e1; }
-#kal .fc-daygrid-day.fc-day-today { background: #f5f9ff; box-shadow: inset 0 3px 0 #2563eb; }
-#kal .fc-day-today .fc-daygrid-day-number { color: #2563eb; }
+#kal .fc-daygrid-day.fc-day-today { background: #f5f9ff; box-shadow: inset 0 3px 0 #1e40af; }
+#kal .fc-day-today .fc-daygrid-day-number { color: #1e40af; }
 #kal .fc-daygrid-event { margin: 2px 5px 0; padding: 0; white-space: normal; }
 
 /* Sabtu & Minggu: merah, supaya tidak salah pilih tanggal */
@@ -102,9 +110,9 @@ html, body { background: var(--color-canvas); color: #0f172a; -webkit-tap-highli
 #kal .fc-daygrid-day.fc-day-sat:not(.fc-day-today), #kal .fc-daygrid-day.fc-day-sun:not(.fc-day-today),
 #kal .fc-timegrid-col.fc-day-sat:not(.fc-day-today), #kal .fc-timegrid-col.fc-day-sun:not(.fc-day-today) { background: #fff5f6; }
 #kal .fc-day-sat .fc-list-day-cushion, #kal .fc-day-sun .fc-list-day-cushion { color: #e11d48; }
-#kal .fc-day-today .fc-daygrid-day-number, #kal .fc-day-today .dh-n, #kal .fc-day-today .dh-d { color: #1d4ed8; }
+#kal .fc-day-today .fc-daygrid-day-number, #kal .fc-day-today .dh-n, #kal .fc-day-today .dh-d { color: #1e40af; }
 #kal .fc-daygrid-dot-event .fc-daygrid-event-dot { display: none; }
-#kal .fc-daygrid-more-link { font-size: .7rem; color: #2563eb; font-weight: 600; margin: 2px 7px; }
+#kal .fc-daygrid-more-link { font-size: .7rem; color: #1e40af; font-weight: 600; margin: 2px 7px; }
 #kal .fc-daygrid-day:hover { background-color: #fafcff; }
 
 /* Hari / Minggu */
@@ -148,10 +156,13 @@ html, body { background: var(--color-canvas); color: #0f172a; -webkit-tap-highli
     #kal .fc-daygrid-day-frame { min-height: 70px; }
     #kal .fc-daygrid-event { margin: 1px 2px 0; }
     .ev-jam { display: none; }
-    /* Bulan di HP: judul agenda satu baris terpotong, bukan pecah per huruf */
-    #kal .fc-dayGridMonth-view .ev-card { padding: .1rem .25rem; }
-    #kal .fc-dayGridMonth-view .ev-ttl { font-size: .6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
-    #kal .fc-dayGridMonth-view .ev-ttl b { font-weight: 700; opacity: 1; }
+    /* Bulan di HP: agenda jadi garis warna tipis (judul tidak muat); ketuk tanggal untuk melihat harinya. */
+    #kal .fc-dayGridMonth-view .fc-daygrid-day-frame { min-height: 56px; }
+    #kal .fc-dayGridMonth-view .fc-daygrid-day-number { font-size: .75rem; padding: .3rem 0 .15rem; }
+    #kal .fc-dayGridMonth-view .fc-daygrid-event.ev { height: 5px; margin: 2px 5px 0; border-radius: 3px; background: var(--c-dot) !important; border: 0 !important; overflow: hidden; }
+    #kal .fc-dayGridMonth-view .fc-daygrid-event.ev .fc-event-main { display: none; }
+    #kal .fc-dayGridMonth-view .fc-daygrid-more-link { font-size: .6rem; margin: 2px 0 0; display: block; text-align: center; }
+    #kal .fc-dayGridMonth-view .fc-daygrid-day-bottom { padding: 0; }
     /* Minggu di HP: geser ke samping supaya kolom hari tetap terbaca */
     #kal.kal-week { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     #kal.kal-week .fc { min-width: 680px; }

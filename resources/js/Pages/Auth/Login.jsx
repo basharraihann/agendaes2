@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, Req, cx } from '../../Components/ui';
 import Icon from '../../Components/Icon';
 
-const inputCls = 'w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-[14px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100';
+const inputCls = 'w-full rounded-xl border border-slate-200 bg-slate-50/70 py-[9px] pl-10 pr-3 text-[13.5px] focus:bg-white lg:bg-white lg:py-2 lg:text-[13.5px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100';
 const UNITS = ['Inspektorat', 'Biro KBMN', 'Biro UHM', 'Biro SDMO', 'Biro HKS', 'Biro MKDI'];
 
 export default function Login() {
@@ -16,21 +16,35 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen bg-white lg:bg-slate-100 lg:p-4">
+        <div className="min-h-screen bg-white lg:h-screen lg:bg-slate-50 lg:min-h-0 lg:overflow-hidden">
             <Head title="Masuk" />
-            <div className="grid min-h-screen bg-white lg:min-h-[calc(100vh-2rem)] lg:grid-cols-[1fr_1.08fr] lg:gap-3 lg:rounded-[28px] lg:p-3 lg:shadow-sm">
+            <div className="grid min-h-screen lg:h-full lg:min-h-0 lg:grid-cols-[1fr_1.08fr] lg:gap-4 lg:p-4">
 
                 {/* Kiri: form masuk */}
-                <main className="flex flex-col px-6 py-8 sm:px-10 lg:px-14 lg:py-6">
-                    <img src="/images/logo-kemenko.webp" alt="Kementerian Koordinator Bidang Pangan Republik Indonesia" className="h-10 w-auto self-start" />
+                <main className="no-scrollbar relative flex flex-col lg:min-h-0 lg:overflow-y-auto lg:px-10 lg:py-4 [@media(max-height:640px)]:lg:py-2">
+                    {/* Pola titik halus (desktop) */}
+                    <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(#dbe3ee_1px,transparent_1px)] [background-size:20px_20px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)] lg:block" />
+                    <div className="pointer-events-none absolute -left-24 top-1/3 hidden h-72 w-72 rounded-full bg-brand-100/70 blur-3xl lg:block" />
 
-                    <div className="mx-auto my-auto w-full max-w-sm py-10 lg:py-4">
-                        <h1 className="text-[26px] font-bold tracking-tight text-slate-900">Selamat datang</h1>
-                        <p className="mt-1.5 text-sm text-slate-500">Silakan masuk untuk mengelola agenda pimpinan unit Anda. Khusus untuk TU unit dan administrator.</p>
+                    <img src="/images/logo-kemenko.webp" alt="Kementerian Koordinator Bidang Pangan Republik Indonesia" className="relative hidden h-9 w-auto shrink-0 self-start lg:block" />
 
-                        <form onSubmit={submit} className="mt-6 space-y-4">
+                    <MobileHero />
+
+                    <div className="relative z-10 mx-auto -mt-6 w-full max-w-md px-4 lg:my-auto lg:max-w-[23.5rem] lg:px-0 lg:py-3">
+                      <div className="rounded-[26px] bg-white p-5 shadow-[0_24px_48px_-28px_rgba(15,23,42,.45),0_2px_6px_-2px_rgba(15,23,42,.06)] ring-1 ring-slate-200/60 sm:p-6 lg:rounded-3xl lg:p-6 [@media(max-height:760px)]:lg:p-5">
+                        <div className="flex items-center gap-3">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-gradient lg:h-10 lg:w-10 text-white shadow-md shadow-blue-600/25">
+                                <Icon name="calendar" className="h-[18px] w-[18px]" />
+                            </span>
+                            <div className="min-w-0">
+                                <h1 className="text-[18px] font-bold leading-tight tracking-tight text-slate-900 lg:text-[21px]">Selamat datang</h1>
+                                <p className="text-[12px] text-slate-500">Masuk untuk mengelola agenda unit Anda</p>
+                            </div>
+                        </div>
+                        
+                        <form onSubmit={submit} className="mt-4 space-y-3 lg:mt-5">
                             <label className="block">
-                                <span className="mb-1.5 block text-[13px] font-semibold text-slate-700">Nama pengguna<Req /></span>
+                                <span className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">Nama pengguna<Req /></span>
                                 <span className="relative block">
                                     <Icon name="users" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                                     <input className={inputCls} autoFocus autoCapitalize="none" autoComplete="username" placeholder="mis. tu-mkdi"
@@ -40,7 +54,7 @@ export default function Login() {
                             </label>
 
                             <label className="block">
-                                <span className="mb-1.5 block text-[13px] font-semibold text-slate-700">Kata sandi<Req /></span>
+                                <span className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">Kata sandi<Req /></span>
                                 <span className="relative block">
                                     <Icon name="shield" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                                     <input type={show ? 'text' : 'password'} className={cx(inputCls, 'pr-11')} autoComplete="current-password" placeholder="Kata sandi"
@@ -59,46 +73,107 @@ export default function Login() {
                                 Ingat saya di perangkat ini
                             </label>
 
-                            <Button type="submit" size="lg" className="w-full bg-brand-600 hover:bg-brand-700" disabled={form.processing}>
+                            <Button type="submit" size="lg" className="h-11 w-full rounded-xl bg-brand-600 text-[15px] shadow-md shadow-blue-600/20 hover:bg-brand-700" disabled={form.processing}>
                                 {form.processing ? 'Memproses…' : 'Masuk'}
                             </Button>
                         </form>
 
-                        <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
+                        <div className="my-3.5 flex items-center gap-3 text-[11.5px] text-slate-400">
                             <span className="h-px flex-1 bg-slate-200" />atau<span className="h-px flex-1 bg-slate-200" />
                         </div>
 
-                        <Link href="/" className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 transition hover:border-brand-200 hover:shadow-sm">
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100"><Icon name="eye" className="h-5 w-5" /></span>
+                        <Link href="/" className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2.5 transition hover:border-brand-200 hover:bg-white hover:shadow-sm">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100"><Icon name="eye" className="h-[18px] w-[18px]" /></span>
                             <span className="min-w-0 flex-1">
-                                <span className="block text-sm font-semibold text-slate-800">Lihat agenda tanpa masuk akun</span>
-                                <span className="block text-[12px] text-slate-500">Posisi dan jadwal seluruh pimpinan</span>
+                                <span className="block text-[13px] font-semibold text-slate-800">Lihat agenda tanpa masuk akun</span>
+                                <span className="hidden text-[11.5px] text-slate-500 lg:block">Posisi dan jadwal seluruh Eselon 2</span>
                             </span>
                             <Icon name="right" className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-brand-600" />
                         </Link>
+                      </div>
+
+                        <p className="mt-4 hidden items-center justify-center gap-1.5 text-[11.5px] text-slate-400 lg:flex [@media(max-height:760px)]:lg:hidden">
+                            <Icon name="shield" className="h-3.5 w-3.5" />Akses aman, hanya untuk akun terdaftar
+                        </p>
                     </div>
 
-                    <p className="text-center text-xs text-slate-400">© {new Date().getFullYear()} Sekretariat Kementerian Koordinator Bidang Pangan</p>
+                    <p className="relative mt-auto shrink-0 px-6 pb-2 pt-2 text-center text-[11px] text-slate-400 lg:p-0">© {new Date().getFullYear()} Sekretariat Kementerian Koordinator Bidang Pangan</p>
                 </main>
 
                 {/* Kanan: panel biru + cuplikan aplikasi */}
-                <aside className="relative hidden flex-col overflow-hidden rounded-[22px] bg-brand-600 px-10 pt-14 text-white lg:flex xl:px-14 [@media(max-height:860px)]:pt-9">
+                <aside className="relative hidden flex-col overflow-hidden rounded-3xl bg-navy px-10 pt-11 text-white lg:flex xl:px-12 [@media(max-height:860px)]:pt-8">
                     <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
                     <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-brand-400/30 blur-3xl" />
 
                     <div className="login-copy relative max-w-lg">
-                        <p className="text-xs font-semibold uppercase tracking-[.18em] text-brand-100">Sekretariat Kemenko Pangan</p>
-                        <h2 className="mt-3 text-[30px] font-semibold leading-tight tracking-tight xl:text-[34px]">Pemantauan agenda pimpinan dalam satu layar</h2>
-                        <p className="mt-3 text-[14px] leading-relaxed text-brand-100">Waktu, jadwal, dan tempat kegiatan Kepala Biro dan Inspektur tersaji secara ringkas. Diisi oleh TU unit dan dapat dipantau oleh Sekretaris Kementerian kapan saja.</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-brand-100">Sekretariat Kemenko Pangan</p>
+                        <h2 className="mt-2.5 text-[25px] font-semibold leading-tight tracking-tight [text-wrap:balance] xl:text-[28px]">Pemantauan agenda Eselon 2 dalam satu layar</h2>
+                        <p className="mt-2.5 max-w-md text-[13px] leading-relaxed text-brand-100">Waktu, jadwal, dan tempat kegiatan Kepala Biro dan Inspektur tersaji secara ringkas. Diisi oleh TU unit dan dapat dipantau oleh Sekretaris Kementerian kapan saja.</p>
                     </div>
 
                     <FitPreview />
 
-                    <div className="relative flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/15 py-6 text-[13px] font-semibold text-white/60 [@media(max-height:860px)]:py-4">
+                    <div className="relative flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/15 py-5 text-[12px] font-semibold text-white/55 [@media(max-height:860px)]:py-3.5">
                         {UNITS.map((u) => <span key={u}>{u}</span>)}
                     </div>
                 </aside>
             </div>
+        </div>
+    );
+}
+
+/* ---------- Kepala di HP/tablet: logo, judul, cuplikan aplikasi kecil (ilustrasi) ---------- */
+
+function MobileHero() {
+    const [clock, setClock] = useState(() => new Date());
+    useEffect(() => {
+        const t = setInterval(() => setClock(new Date()), 30000);
+        return () => clearInterval(t);
+    }, []);
+    const time = clock.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
+
+    return (
+        <div className="relative overflow-hidden rounded-b-[28px] bg-navy px-5 pb-8 pt-4 text-white sm:px-8 lg:hidden">
+            {/* Hiasan latar: garis kisi halus + cahaya lembut */}
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.05)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
+            <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-sky-400/25 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-10 left-1/2 h-40 w-72 -translate-x-1/2 rounded-full bg-sky-300/20 blur-3xl" />
+
+            <div className="relative mx-auto max-w-md">
+                <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex rounded-lg bg-white px-2 py-1 shadow-sm">
+                        <img src="/images/logo-kemenko.webp" alt="Kementerian Koordinator Bidang Pangan Republik Indonesia" className="h-5 w-auto" />
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[10.5px] font-medium text-white/85 ring-1 ring-inset ring-white/15">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />{time} WIB
+                    </span>
+                </div>
+
+                <p className="mt-4 text-[9.5px] font-semibold uppercase tracking-[.2em] text-sky-200/90">Sekretariat Kemenko Pangan</p>
+                <h2 className="mt-1 text-[18px] font-semibold leading-[1.25] tracking-tight">Posisi &amp; jadwal Eselon 2<br />dalam satu layar</h2>
+
+                <HeroShots />
+            </div>
+        </div>
+    );
+}
+
+/** Cuplikan aplikasi (kalender kecil, form tambah agenda, status sekarang) diperkecil mengikuti lebar layar HP. */
+function HeroShots() {
+    const box = useRef(null);
+    const [scale, setScale] = useState(0.5);
+    useEffect(() => {
+        const el = box.current;
+        if (!el) return undefined;
+        const fit = () => setScale(Math.min((el.clientWidth - 6) / PREVIEW_W, 0.52));
+        fit();
+        const ro = new ResizeObserver(fit);
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
+    return (
+        <div ref={box} className="pointer-events-none mt-3 flex justify-center pl-1.5" aria-hidden="true" style={{ height: PREVIEW_H_SM * scale }}>
+            <div style={{ zoom: scale }}><AppPreview small /></div>
         </div>
     );
 }
@@ -121,6 +196,7 @@ const STATUSES = [['briefcase', 'Rapat luar', true], ['office', 'Di kantor'], ['
 // Ukuran asli cuplikan (px). Diperbesar/diperkecil utuh supaya proporsinya tidak berubah.
 const PREVIEW_W = 640;
 const PREVIEW_H = 400;
+const PREVIEW_H_SM = 290; // versi HP: kalender lebih kecil
 
 /** Mengisi ruang kosong di panel biru: skala cuplikan dihitung dari ruang yang tersedia. */
 function FitPreview() {
@@ -131,7 +207,7 @@ function FitPreview() {
         if (!el) return undefined;
         const fit = () => {
             const { width, height } = el.getBoundingClientRect();
-            setScale(Math.max(0.45, Math.min(width / PREVIEW_W, (height - 48) / PREVIEW_H, 1.35)));
+            setScale(Math.max(0.45, Math.min((width * 0.88) / PREVIEW_W, (height - 64) / PREVIEW_H, 1.05)));
         };
         fit();
         const ro = new ResizeObserver(fit);
@@ -150,12 +226,13 @@ function FitPreview() {
     );
 }
 
-function AppPreview() {
+function AppPreview({ small = false }) {
+    const calH = small ? 'h-32' : 'h-52';
     return (
-        <div className="relative" style={{ width: PREVIEW_W, height: PREVIEW_H }}>
-            {/* Kalender minggu */}
-            <div className="w-[86%] rounded-2xl bg-white p-4 text-slate-800 shadow-[0_24px_60px_-20px_rgba(15,23,42,.5)]">
-                <div className="mb-3 flex items-center justify-between">
+        <div className="relative" style={{ width: PREVIEW_W, height: small ? PREVIEW_H_SM : PREVIEW_H }}>
+            {/* Kalender minggu (di HP dibuat lebih kecil) */}
+            <div className={cx('rounded-2xl bg-white text-slate-800 shadow-[0_24px_60px_-20px_rgba(15,23,42,.5)]', small ? 'w-[62%] p-3' : 'w-[86%] p-4')}>
+                <div className={cx('flex items-center justify-between', small ? 'mb-2' : 'mb-3')}>
                     <div>
                         <p className="text-[13px] font-bold">Kalender agenda</p>
                         <p className="text-[10px] text-slate-400">7 – 11 Desember 2026</p>
@@ -174,11 +251,11 @@ function AppPreview() {
                             <p className={cx('mx-auto mt-0.5 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold', n === 9 ? 'bg-brand-600 text-white' : 'text-slate-700')}>{n}</p>
                         </div>
                     ))}
-                    <div className="relative h-52">
+                    <div className={cx('relative', calH)}>
                         {HOURS.map((h, i) => <span key={h} className="absolute right-1 -translate-y-1/2 text-[9px] text-slate-400" style={{ top: `${(i * 2 / 6) * 100}%` }}>{h}.00</span>)}
                     </div>
                     {DAYS.map(([d], col) => (
-                        <div key={d} className="relative h-52 rounded-md bg-[repeating-linear-gradient(to_bottom,#f1f5f9_0,#f1f5f9_1px,transparent_1px,transparent_33.33%)]">
+                        <div key={d} className={cx('relative rounded-md bg-[repeating-linear-gradient(to_bottom,#f1f5f9_0,#f1f5f9_1px,transparent_1px,transparent_33.33%)]', calH)}>
                             {EVENTS.filter((e) => e[0] === col).map(([, start, dur, title, color]) => (
                                 <div key={title} className={cx('absolute inset-x-0.5 overflow-hidden rounded-md border-l-[3px] px-1.5 py-1 text-[9.5px] font-semibold leading-tight', color)}
                                     style={{ top: `${((start - 8) / 6) * 100}%`, height: `calc(${(dur / 6) * 100}% - 3px)` }}>
@@ -191,7 +268,7 @@ function AppPreview() {
             </div>
 
             {/* Status sekarang */}
-            <div className="absolute bottom-8 -left-3 flex items-center gap-2.5 rounded-xl bg-white py-2 pl-2 pr-3.5 text-slate-800 shadow-xl">
+            <div className={cx('absolute -left-3 flex items-center gap-2.5 rounded-xl bg-white py-2 pl-2 pr-3.5 text-slate-800 shadow-xl', small ? 'top-[212px]' : 'bottom-8')}>
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><Icon name="office" className="h-4 w-4" /></span>
                 <span className="leading-tight">
                     <span className="block text-[9px] font-semibold uppercase tracking-wider text-slate-400">Sekarang</span>

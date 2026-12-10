@@ -27,7 +27,7 @@ export default function InstallButton({ className, compact = false }) {
                 <Icon name="download" className="h-4 w-4" strokeWidth={2.2} />
                 <span className={compact ? 'hidden sm:inline' : ''}>Pasang aplikasi</span>
             </button>
-            <Modal open={help} onClose={() => setHelp(false)} title="Pasang aplikasi" subtitle="Buka Agenda Pimpinan langsung dari layar utama"
+            <Modal open={help} onClose={() => setHelp(false)} title="Pasang aplikasi" subtitle="Buka Agenda Eselon 2 langsung dari layar utama"
                 icon={<span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Icon name="download" className="h-[18px] w-[18px]" /></span>}>
                 <Steps />
                 {typeof window !== 'undefined' && !window.isSecureContext && (
@@ -46,7 +46,7 @@ function Steps() {
         ? ['Buka situs ini di Safari.', <>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</>, <>Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</>]
         : isAndroid()
             ? ['Buka situs ini di Chrome.', <>Ketuk menu <b>⋮</b> di pojok kanan atas.</>, <>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</>]
-            : ['Buka situs ini di Chrome atau Edge.', <>Klik ikon <b>pasang</b> di ujung kanan kolom alamat, atau menu <b>⋮</b> › <b>Instal Agenda Pimpinan</b>.</>, 'Aplikasi terbuka di jendela sendiri dan muncul di menu Start / Dock.'];
+            : ['Buka situs ini di Chrome atau Edge.', <>Klik ikon <b>pasang</b> di ujung kanan kolom alamat, atau menu <b>⋮</b> › <b>Instal Agenda Eselon 2</b>.</>, 'Aplikasi terbuka di jendela sendiri dan muncul di menu Start / Dock.'];
     return (
         <ol className="space-y-2.5">
             {steps.map((s, i) => (

@@ -9,7 +9,7 @@ import ScheduleMeeting from './ScheduleMeeting';
 const DURATIONS = [[30, '30 mnt'], [60, '1 jam'], [90, '1,5 jam'], [120, '2 jam']];
 
 /** Cari jam ketika semua pejabat terpilih ada di kantor dan tidak sedang berkegiatan (hari kerja, 7 hari ke depan). */
-export default function FindSlot({ units, agendas, today, now, canSchedule = false }) {
+export default function FindSlot({ units, agendas, today, now, canSchedule = false, maxDays = 60 }) {
     const [scheduling, setScheduling] = useState(null); // { win: [mulai, akhir], units } yang dipilih untuk dijadwalkan
     const withOfficial = units.filter((u) => u.official);
     const [date, setDate] = useState(today);
@@ -34,12 +34,12 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
 
     return (
         <div>
-            <div className="mb-5 flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100"><Icon name="search" className="h-[18px] w-[18px]" /></span>
+            <div className="mb-4 flex items-start gap-3 sm:mb-5">
+                <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100 sm:flex"><Icon name="search" className="h-[18px] w-[18px]" /></span>
                 <div>
-                    <h2 className="font-semibold text-gray-900">{canSchedule ? 'Cari waktu & jadwalkan rapat' : 'Cari waktu pertemuan'}</h2>
-                    <p className="text-sm text-gray-500">
-                        Pilih tanggal dan pimpinan yang akan hadir untuk melihat jam yang tersedia bagi semua.
+                    <h2 className="text-[15px] font-semibold text-gray-900 sm:text-base">{canSchedule ? 'Cari waktu & jadwalkan rapat' : 'Cari waktu pertemuan'}</h2>
+                    <p className="text-[12.5px] leading-relaxed text-gray-500 sm:text-sm">
+                        Pilih tanggal dan Eselon 2 yang akan hadir untuk melihat jam yang tersedia bagi semua.
                         {canSchedule && ' Klik "Jadwalkan" pada jam yang cocok untuk langsung memasukkan rapat ke agenda semua peserta.'}
                     </p>
                 </div>
@@ -50,9 +50,9 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
                 <div className="space-y-5">
                     <Group label="Tanggal">
                         <div className="max-w-xs">
-                            <DatePicker value={date} min={today} max={addDays(today, 60)} onChange={setDate} />
+                            <DatePicker value={date} min={today} max={addDays(today, maxDays)} onChange={setDate} />
                         </div>
-                        {weekend && <p className="mt-1.5 text-[11px] text-accent-700">Tanggal ini hari libur. Mohon pastikan ketersediaan pimpinan.</p>}
+                        {weekend && <p className="mt-1.5 text-[11px] text-accent-700">Tanggal ini hari libur. Mohon pastikan ketersediaan Eselon 2.</p>}
                     </Group>
 
                     <Group label="Peserta" action={
@@ -60,14 +60,14 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
                             {allOn ? 'Kosongkan' : 'Pilih semua'}
                         </button>
                     }>
-                        <div className="grid gap-1.5 sm:grid-cols-2 xl:grid-cols-3">
+                        <div className="grid grid-cols-2 gap-1.5 xl:grid-cols-3">
                             {withOfficial.map((u) => {
                                 const on = picked.has(u.id);
                                 return (
                                     <button key={u.id} type="button" onClick={() => toggle(u.id)}
-                                        className={cx('flex items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left transition',
+                                        className={cx('flex items-center gap-2 rounded-xl border px-2 py-2 text-left transition sm:gap-2.5 sm:px-2.5',
                                             on ? 'border-brand-200 bg-brand-50/50' : 'border-gray-200 bg-white opacity-60 hover:opacity-100')}>
-                                        <UnitIcon unit={u} size="sm" />
+                                        <span className="hidden sm:contents"><UnitIcon unit={u} size="sm" /></span>
                                         <span className="min-w-0 flex-1">
                                             <span className="block truncate text-[13px] font-semibold text-gray-800">{u.name}</span>
                                             <span className="block truncate text-[11px] text-gray-500">{u.official.name}</span>
@@ -113,7 +113,7 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
                     {tooLate ? (
                         <Empty text={`Sisa jam kerja hari ini kurang dari ${duration} menit. Silakan pilih hari lain.`} />
                     ) : !result ? (
-                        <Empty text="Pilih minimal satu pimpinan." />
+                        <Empty text="Pilih minimal satu Eselon 2." />
                     ) : result.windows.length > 0 ? (
                         <>
                             <ul className="space-y-2">
@@ -137,7 +137,7 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
                         </>
                     ) : (
                         <>
-                            <p className="mb-2 text-[13px] font-medium text-gray-700">Belum ada jam yang sesuai untuk semua peserta. Pilihan terdekat{canSchedule && ' (rapat tetap bisa dijadwalkan untuk pimpinan yang bisa)'}:</p>
+                            <p className="mb-2 text-[13px] font-medium text-gray-700">Belum ada jam yang sesuai untuk semua peserta. Pilihan terdekat{canSchedule && ' (rapat tetap bisa dijadwalkan untuk Eselon 2 yang bisa)'}:</p>
                             <ul className="space-y-2">
                                 {result.best.map((b) => (
                                     <li key={b.start} className="rounded-xl border border-gray-200 bg-white px-3 py-2.5">

@@ -78,7 +78,7 @@
     "isDynamicEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-P3Liiyq1.css",
+    "file": "assets/app-QhwbWmzw.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -87,7 +87,7 @@
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-C8Vy3Tfq.js",
+    "file": "assets/app-cXNAzT6u.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
@@ -107,7 +107,7 @@
       "node_modules/@dicebear/styles/dist/pixel-art.min.json"
     ],
     "css": [
-      "assets/app-P3Liiyq1.css"
+      "assets/app-QhwbWmzw.css"
     ]
   }
 }

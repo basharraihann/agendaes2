@@ -16,7 +16,7 @@ export const SPANS = [
  * Papan agenda per unit: posisi sekarang + jadwal untuk rentang terpilih
  * (hari ini, 3 hari, 7 hari, atau 1 bulan ke depan). Dipakai di Dashboard & halaman publik.
  */
-export default function AgendaBoard({ units, agendas, now, title = 'Agenda pimpinan', className }) {
+export default function AgendaBoard({ units, agendas, now, title = 'Agenda Eselon 2', className }) {
     const [span, setSpan] = useState(() => {
         try { return Number(localStorage.getItem('board.span')) || 1; } catch { return 1; }
     });
@@ -35,7 +35,7 @@ export default function AgendaBoard({ units, agendas, now, title = 'Agenda pimpi
                     <div className="min-w-0">
                         <h2 className="text-[15px] font-semibold text-gray-900 sm:text-base">{title}</h2>
                         <p className="text-[12.5px] text-gray-500 sm:text-sm">
-                            {span === 1 ? 'Posisi terkini setiap pimpinan beserta jadwal hari ini.' : `Posisi terkini beserta jadwal ${SPANS.find(([n]) => n === span)?.[1]} ke depan.`}
+                            {span === 1 ? 'Posisi terkini setiap Eselon 2 beserta jadwal hari ini.' : `Posisi terkini beserta jadwal ${SPANS.find(([n]) => n === span)?.[1]} ke depan.`}
                             <span className="block whitespace-nowrap text-gray-400 sm:ml-1 sm:inline">({rangeLabel})</span>
                         </p>
                     </div>

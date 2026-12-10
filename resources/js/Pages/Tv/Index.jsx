@@ -8,7 +8,7 @@ import { unitMeta } from '../../lib/units';
 
 const POLL = { only: ['agendas', 'units', 'generatedAt'] };
 const ROTATE_MS = 20000;
-const SCREENS = [['sekarang', 'Posisi pimpinan saat ini'], ['jadwal', 'Jadwal hari ini'], ['besok', 'Jadwal besok']];
+const SCREENS = [['sekarang', 'Posisi Eselon 2 saat ini'], ['jadwal', 'Jadwal hari ini'], ['besok', 'Jadwal besok']];
 
 /**
  * Mode layar TV / kiosk: tampilan layar penuh untuk TV di ruang pimpinan atau lobi.

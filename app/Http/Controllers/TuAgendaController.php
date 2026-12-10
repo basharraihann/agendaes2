@@ -101,7 +101,7 @@ class TuAgendaController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Pimpinan ditandai berada di kantor sepanjang hari.');
+        return back()->with('success', 'Eselon 2 ditandai berada di kantor sepanjang hari.');
     }
 
     public function update(Request $request, Agenda $agenda)

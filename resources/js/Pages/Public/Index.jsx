@@ -4,13 +4,14 @@ import { cx } from '../../Components/ui';
 import Icon from '../../Components/Icon';
 import AgendaBoard from '../../Components/agenda/AgendaBoard';
 import StatusBreakdown from '../../Components/agenda/StatusBreakdown';
+import FindSlot from '../../Components/agenda/FindSlot';
 import InstallButton from '../../Components/InstallButton';
 import AgendaCalendar, { DetailModal, Legend, UnitPicker } from '../../Components/agenda/AgendaCalendar';
 import { agendasOn, statusAt } from '../../lib/agenda';
 import { fmtClock, fmtDate, minToHm, nowWib } from '../../lib/time';
 
 const POLL = { only: ['agendas', 'calendar', 'units', 'generatedAt', 'today'] };
-const TABS = [['kartu', 'Kartu pimpinan', 'dashboard'], ['kalender', 'Kalender', 'calendar']];
+const TABS = [['kartu', 'Kartu Eselon 2', 'dashboard'], ['kalender', 'Kalender', 'calendar'], ['cari', 'Cari waktu', 'search']];
 const remember = (k, v) => { try { localStorage.setItem(k, String(v)); } catch { /* abaikan */ } };
 const recall = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 
@@ -18,7 +19,7 @@ const recall = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { 
 export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
     const user = usePage().props.auth?.user;
 
-    const [tab, setTab] = useState(() => (recall('public.tab', 'kartu') === 'kalender' ? 'kalender' : 'kartu'));
+    const [tab, setTab] = useState(() => { const t = recall('public.tab', 'kartu'); return TABS.some(([k]) => k === t) ? t : 'kartu'; });
     const chooseTab = (t) => { setTab(t); remember('public.tab', t); };
     const [unitFilter, setUnitFilter] = useState(() => { const v = recall('public.unit', 'all'); return v === 'all' ? 'all' : Number(v); });
     const chooseUnit = (v) => { setUnitFilter(v); remember('public.unit', v); };
@@ -105,12 +106,12 @@ export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
 
                 {/* Tab tampilan */}
                 <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-                    <div role="tablist" className="grid w-full grid-cols-2 rounded-xl border border-slate-200 bg-white p-1 shadow-sm sm:inline-flex sm:w-auto">
+                    <div role="tablist" className="grid w-full grid-cols-3 rounded-xl border border-slate-200 bg-white p-1 shadow-sm sm:inline-flex sm:w-auto">
                         {TABS.map(([k, label, icon]) => (
                             <button key={k} role="tab" aria-selected={tab === k} onClick={() => chooseTab(k)}
-                                className={cx('inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition',
+                                className={cx('inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-2 text-[12.5px] font-semibold transition sm:gap-2 sm:px-4 sm:text-sm',
                                     tab === k ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800')}>
-                                <Icon name={icon} className="h-4 w-4" />{label}
+                                <Icon name={icon} className="h-4 w-4 shrink-0" />{label}
                             </button>
                         ))}
                     </div>
@@ -119,6 +120,10 @@ export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
 
                 {tab === 'kartu' ? (
                     <AgendaBoard units={units} agendas={agendas} now={now} title="Agenda Kepala Biro & Inspektur" />
+                ) : tab === 'cari' ? (
+                    <section className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
+                        <FindSlot units={units} agendas={agendas} today={now.date} now={now} maxDays={31} />
+                    </section>
                 ) : (
                     <section className="rounded-2xl border border-gray-100 bg-white p-2.5 shadow-sm sm:p-4">
                         <AgendaCalendar units={units} agendas={calendar.agendas} visibleUnits={visibleUnits} showUnit={unitFilter === 'all'}
@@ -130,7 +135,7 @@ export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
                 <DetailModal agenda={detail} unit={detail ? unitByOfficial[detail.official_id] : null} onClose={() => setDetail(null)} />
 
                 <p className="px-2 pb-4 text-center text-[11.5px] leading-relaxed text-gray-400 sm:text-xs">
-                    Posisi pimpinan ditentukan berdasarkan agenda yang diisi oleh TU masing-masing unit, bukan berdasarkan data absensi.
+                    Posisi Eselon 2 ditentukan berdasarkan agenda yang diisi oleh TU masing-masing unit, bukan berdasarkan data absensi.
                 </p>
             </main>
         </div>

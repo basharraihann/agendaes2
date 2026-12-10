@@ -42,7 +42,7 @@ export default function ScheduleMeeting({ open, onClose, date, window: win, dura
                 <div className="flex items-center justify-end gap-2">
                     <Button variant="ghost" size="sm" onClick={onClose}>Batal</Button>
                     <Button size="sm" onClick={submit} disabled={form.processing} className="min-w-[140px]">
-                        {form.processing ? 'Menyimpan…' : `Jadwalkan untuk ${units.length} pimpinan`}
+                        {form.processing ? 'Menyimpan…' : `Jadwalkan untuk ${units.length} Eselon 2`}
                     </Button>
                 </div>
             )}>
@@ -67,7 +67,7 @@ export default function ScheduleMeeting({ open, onClose, date, window: win, dura
 
                 <label className="block">
                     <span className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">Nama rapat<Req /></span>
-                    <input autoFocus value={d.title} onChange={(e) => form.setData('title', e.target.value)} placeholder="Contoh: Rapat pimpinan mingguan"
+                    <input autoFocus value={d.title} onChange={(e) => form.setData('title', e.target.value)} placeholder="Contoh: Rapat Eselon 2 mingguan"
                         className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13.5px] outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100" />
                     {form.errors.title && <span className="mt-1.5 block text-[12.5px] text-red-600">{form.errors.title}</span>}
                 </label>

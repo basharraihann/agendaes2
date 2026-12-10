@@ -7,7 +7,7 @@ export const cx = (...c) => c.filter(Boolean).join(' ');
 
 export function Button({ variant = 'primary', size = 'md', className, ...props }) {
     const v = {
-        primary: 'bg-brand-700 text-white hover:bg-brand-800 disabled:bg-slate-300',
+        primary: 'bg-brand-600 text-white hover:bg-brand-700 disabled:bg-slate-300',
         secondary: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
         soft: 'bg-brand-50 text-brand-700 hover:bg-brand-100',
         ghost: 'text-slate-600 hover:bg-slate-100',

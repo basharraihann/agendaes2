@@ -75,31 +75,31 @@ export default function CalendarPage({ units, agendas, range, date, view, today,
     };
 
     return (
-        <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
+        <div className="sm:rounded-2xl sm:border sm:border-gray-100 sm:bg-white sm:p-6 sm:shadow-sm">
             <Head title="Kalender" />
-            <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+            <div className="mb-3.5 flex flex-wrap items-start justify-between gap-3 sm:mb-5">
                 <div className="flex min-w-0 items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100"><Icon name="calendar" className="h-[18px] w-[18px]" /></span>
+                    <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100 sm:flex"><Icon name="calendar" className="h-[18px] w-[18px]" /></span>
                     <div className="min-w-0">
-                        <h1 className="font-semibold text-gray-900">Kalender agenda</h1>
-                        <p className="text-sm text-gray-500">Jadwal seluruh pimpinan dalam satu tampilan · diperbarui {fmtClock(generatedAt)} WIB</p>
+                        <h1 className="text-[17px] font-bold text-gray-900 sm:text-base sm:font-semibold">Kalender agenda</h1>
+                        <p className="text-[12.5px] text-gray-500 sm:text-sm">Jadwal seluruh Eselon 2 dalam satu tampilan · diperbarui {fmtClock(generatedAt)} WIB</p>
                     </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
-                    <UnitPicker units={units} value={unitFilter} onChange={chooseUnit} myUnitId={myUnitId} />
+                <div className="flex w-full items-center gap-2 sm:w-auto">
+                    <UnitPicker units={units} value={unitFilter} onChange={chooseUnit} myUnitId={myUnitId} className="min-w-0 flex-1 sm:flex-none" />
                     {myUnitId && (
-                        <Button onClick={() => addAt({ date: today })} disabled={!canAdd}>
+                        <Button onClick={() => addAt({ date: today })} disabled={!canAdd} className="shrink-0">
                             <Icon name="plus" strokeWidth={2.5} className="h-4 w-4" /> Tambah agenda
                         </Button>
                     )}
                 </div>
             </div>
 
-            <div className="grid items-start gap-5 lg:grid-cols-[270px_minmax(0,1fr)]">
+            <div className="grid items-start gap-3.5 sm:gap-5 lg:grid-cols-[270px_minmax(0,1fr)]">
                 {/* Kiri: jadwal hari ini */}
-                <aside className="space-y-4 lg:sticky lg:top-20">
+                <aside className="space-y-3.5 sm:space-y-4 lg:sticky lg:top-20">
                     {canAdd && (
-                        <div className="flex items-center gap-3 rounded-2xl border border-slate-200/70 bg-white p-3.5">
+                        <div className="flex items-center gap-3 rounded-2xl border border-slate-200/70 bg-white p-3 shadow-sm sm:p-3.5 sm:shadow-none">
                             <span className={cx('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', myOfficeToday ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-500')}>
                                 <Icon name={myOfficeToday ? 'check' : 'office'} className="h-[18px] w-[18px]" strokeWidth={myOfficeToday ? 2.4 : 1.9} />
                             </span>
@@ -115,7 +115,7 @@ export default function CalendarPage({ units, agendas, range, date, view, today,
                             )}
                         </div>
                     )}
-                    <div className="rounded-2xl border border-slate-200/70 bg-slate-50/40 p-4">
+                    <div className="rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-sm sm:p-4 sm:shadow-none lg:bg-slate-50/40">
                         <div className="mb-3 flex items-start justify-between gap-2">
                             <div>
                                 <p className="text-sm font-semibold text-gray-800">Jadwal hari ini</p>
@@ -135,7 +135,7 @@ export default function CalendarPage({ units, agendas, range, date, view, today,
                         {todayList.length === 0 ? (
                             <div className="rounded-xl bg-slate-50 px-3 py-6 text-center text-xs text-gray-400">Belum ada jadwal untuk hari ini.</div>
                         ) : (
-                            <ol className="scrollbar-thin max-h-[440px] space-y-2 overflow-y-auto pr-0.5">
+                            <ol className="scrollbar-thin max-h-[264px] space-y-2 overflow-y-auto pr-0.5 lg:max-h-[440px]">
                                 {todayList.map((a) => {
                                     const live = !a.slot.allDay && a.slot.start <= now.minutes && now.minutes < a.slot.end;
                                     const done = !a.slot.allDay && a.slot.end <= now.minutes;
@@ -160,18 +160,19 @@ export default function CalendarPage({ units, agendas, range, date, view, today,
 
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200/70 bg-slate-50/40 p-4">
+                    <div className="hidden rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-sm sm:p-4 sm:shadow-none lg:block lg:bg-slate-50/40">
                         <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Keterangan warna</p>
                         <Legend className="grid grid-cols-2" />
                     </div>
                 </aside>
 
                 {/* Kanan: kalender */}
-                <div className="min-w-0 rounded-2xl border border-slate-200/70 bg-white p-3 sm:p-4">
+                <div className="min-w-0 rounded-2xl border border-slate-200/70 bg-white p-2.5 shadow-sm sm:p-4 sm:shadow-none">
                     <AgendaCalendar units={units} agendas={agendas} visibleUnits={visibleUnits} showUnit={showUnit}
                         initialView={view} initialDate={date} onRange={onRange} onOpen={openAgenda}
                         onDateClick={canAdd ? addAt : undefined} />
-                    {canAdd && <p className="mt-3 text-xs text-gray-400">Klik tanggal atau jam yang kosong untuk menambahkan agenda {myUnit.name}.</p>}
+                    <Legend className="mt-3 border-t border-slate-100 px-1 pt-3 lg:hidden" />
+                    {canAdd && <p className="mt-2.5 px-1 text-[11.5px] text-gray-400 sm:mt-3 sm:text-xs"><span className="md:hidden">Ketuk tanggal untuk membuka harinya, lalu ketuk jam yang kosong untuk menambahkan agenda {myUnit.name}.</span><span className="hidden md:inline">Klik tanggal atau jam yang kosong untuk menambahkan agenda {myUnit.name}.</span></p>}
                 </div>
             </div>
 

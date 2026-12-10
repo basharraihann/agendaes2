@@ -53,7 +53,7 @@ export default function AppLayout({ children }) {
 
     const wide = open || !collapsed; // label menu tampil?
 
-    const link = 'group/link relative flex w-full items-center gap-3 rounded-xl px-2.5 py-1.5 text-[13.5px] font-medium transition-all duration-150';
+    const link = 'group/link relative flex w-full items-center gap-3 overflow-hidden rounded-xl px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-150';
     const tile = 'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors duration-150';
 
     // Navigasi bawah (HP)
@@ -68,11 +68,11 @@ export default function AppLayout({ children }) {
             <ConfirmHost />
             <ProfileModal user={user} open={profileOpen} onClose={() => setProfileOpen(false)} />
             {/* Sidebar */}
-            <aside className={cx('fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-slate-200/80 bg-gradient-to-b from-white via-white to-slate-50 shadow-[4px_0_24px_-12px_rgba(15,23,42,.12)] transition-all duration-200',
+            <aside className={cx('fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-slate-200/80 bg-gradient-to-b from-white via-white to-slate-50 shadow-[4px_0_24px_-12px_rgba(15,23,42,.12)] transition-[width,transform] duration-300 ease-[cubic-bezier(.4,0,.2,1)] will-change-transform',
                 open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0', collapsed ? 'lg:w-20' : 'lg:w-60')}>
                 <button onClick={toggleCollapsed} aria-label="Lipat / buka sidebar"
                     className="absolute -right-3 top-1/2 z-50 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 shadow-md transition hover:border-brand-200 hover:text-brand-600 lg:flex">
-                    <Icon name="left" className={cx('h-3.5 w-3.5 transition-transform', collapsed && 'rotate-180')} strokeWidth={2.5} />
+                    <Icon name="left" className={cx('h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(.4,0,.2,1)]', collapsed && 'rotate-180')} strokeWidth={2.5} />
                 </button>
 
                 <div className="flex h-full flex-col overflow-hidden">
@@ -84,17 +84,19 @@ export default function AppLayout({ children }) {
                     {/* Profil singkat */}
                     <div className="px-3 pt-4">
                         <button type="button" onClick={() => setProfileOpen(true)} title={`${user?.name} · ubah foto profil`}
-                            className={cx('group/profile flex w-full items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-2.5 text-left transition hover:border-brand-200 hover:bg-brand-50/40', !wide && 'lg:justify-center lg:border-transparent lg:bg-transparent lg:p-1')}>
+                            className={cx('group/profile flex w-full items-center gap-3 overflow-hidden rounded-2xl border py-[5px] pl-[5px] pr-2.5 text-left transition-colors duration-300 ease-[cubic-bezier(.4,0,.2,1)] hover:border-brand-200 hover:bg-brand-50/40', wide ? 'border-slate-200/80 bg-white' : 'border-transparent bg-transparent')}>
                             <span className="relative shrink-0">
                                 <Avatar user={user} />
                                 <span className="absolute -bottom-0.5 -right-0.5 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-white text-slate-500 shadow ring-1 ring-slate-200 transition group-hover/profile:text-brand-600">
                                     <Icon name="edit" className="h-2.5 w-2.5" strokeWidth={2.4} />
                                 </span>
                             </span>
-                            {wide && (
-                                <span className="min-w-0 flex-1">
+                            {(
+                                <span className={cx('min-w-0 shrink-0 overflow-hidden transition-[max-width,opacity] duration-300 ease-[cubic-bezier(.4,0,.2,1)]', wide ? 'max-w-[140px] opacity-100' : 'max-w-0 opacity-0')}>
+                                  <span className="block w-[140px]">
                                     <span className="block truncate text-[13.5px] font-semibold leading-tight text-slate-900">{user?.name}</span>
                                     <span className="mt-0.5 line-clamp-2 block text-[11px] leading-snug text-slate-500">{user?.unit ? unitMeta(user.unit).full : ROLE_LABEL[user?.role]}</span>
+                                  </span>
                                 </span>
                             )}
                         </button>
@@ -103,11 +105,14 @@ export default function AppLayout({ children }) {
                     <nav className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pb-2 pt-3">
                         {groups.map((g, gi) => (
                             <div key={gi} className={gi ? 'pt-3' : ''}>
-                                {g.label && (wide ? (
-                                    <p className="mb-0.5 flex items-center gap-2 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-500">
-                                        <span>{g.label}</span><span className="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent" />
-                                    </p>
-                                ) : <div className="mx-3 mb-2 border-t border-slate-200" />)}
+                                {g.label && (
+                                    <div className="relative mb-0.5 h-6">
+                                        <p className={cx('absolute inset-0 flex items-center gap-2 whitespace-nowrap px-2.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-slate-500 transition-opacity duration-300 ease-[cubic-bezier(.4,0,.2,1)]', wide ? 'opacity-100' : 'opacity-0')}>
+                                            <span>{g.label}</span><span className="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent" />
+                                        </p>
+                                        <span className={cx('absolute inset-x-3 top-1/2 border-t border-slate-200 transition-opacity duration-300 ease-[cubic-bezier(.4,0,.2,1)]', wide ? 'opacity-0' : 'opacity-100')} />
+                                    </div>
+                                )}
                                 <div className="space-y-0.5">
                                     {g.items.map((it) => {
                                         const act = isActive(url, it.href);
@@ -115,11 +120,11 @@ export default function AppLayout({ children }) {
                                             <Link key={it.href} href={it.href} title={!wide ? it.label : undefined} aria-current={act ? 'page' : undefined}
                                                 {...(it.external ? { as: 'a', target: '_blank', rel: 'noopener' } : {})}
                                                 onClick={it.external ? (e) => { e.preventDefault(); window.open(it.href, '_blank', 'noopener'); } : undefined}
-                                                className={cx(link, act ? 'bg-brand-gradient text-white shadow-md shadow-blue-600/25' : 'text-slate-800 hover:bg-slate-100 hover:text-slate-950', !wide && 'lg:justify-center lg:px-0')}>
+                                                className={cx(link, act ? 'bg-brand-gradient text-white shadow-md shadow-blue-600/25' : 'text-slate-800 hover:bg-slate-100 hover:text-slate-950')}>
                                                 <span className={cx(tile, act ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-700 group-hover/link:bg-brand-50 group-hover/link:text-brand-600')}>
                                                     <Icon name={it.icon} className="h-[17px] w-[17px]" strokeWidth={1.6} />
                                                 </span>
-                                                {wide && <span className="truncate">{it.label}</span>}
+                                                <span className={cx('overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-300 ease-[cubic-bezier(.4,0,.2,1)]', wide ? 'max-w-[11rem] opacity-100' : 'max-w-0 opacity-0')}>{it.label}</span>
                                             </Link>
                                         );
                                     })}
@@ -132,19 +137,19 @@ export default function AppLayout({ children }) {
 
                     <div className="border-t border-slate-200/80 bg-white/60 px-3 pb-4 pt-3">
                         <button onClick={() => router.post('/logout')} title={!wide ? 'Keluar' : undefined}
-                            className={cx(link, 'text-slate-800 hover:bg-red-50 hover:text-red-600', !wide && 'lg:justify-center lg:px-0')}>
+                            className={cx(link, 'text-slate-800 hover:bg-red-50 hover:text-red-600')}>
                             <span className={cx(tile, 'bg-slate-100 text-slate-700 group-hover/link:bg-red-100 group-hover/link:text-red-600')}>
                                 <Icon name="logout" className="h-[17px] w-[17px]" strokeWidth={1.6} />
                             </span>
-                            {wide && <span>Keluar</span>}
+                            <span className={cx('overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-300 ease-[cubic-bezier(.4,0,.2,1)]', wide ? 'max-w-[11rem] opacity-100' : 'max-w-0 opacity-0')}>Keluar</span>
                         </button>
                     </div>
                 </div>
             </aside>
 
-            {open && <div onClick={() => setOpen(false)} className="fixed inset-0 z-30 bg-black/40 lg:hidden" />}
+            <div onClick={() => setOpen(false)} className={cx('fixed inset-0 z-30 bg-black/40 transition-opacity duration-300 ease-[cubic-bezier(.4,0,.2,1)] lg:hidden', open ? 'opacity-100' : 'pointer-events-none opacity-0')} />
 
-            <div className={cx('flex min-w-0 flex-1 flex-col transition-all duration-200', collapsed ? 'lg:ml-20' : 'lg:ml-60')}>
+            <div className={cx('flex min-w-0 flex-1 flex-col transition-[margin] duration-300 ease-[cubic-bezier(.4,0,.2,1)]', collapsed ? 'lg:ml-20' : 'lg:ml-60')}>
                 {/* Bar atas */}
                 <div className="sticky top-0 z-20 flex min-h-[60px] items-center gap-3 border-b border-slate-200/70 bg-white/85 px-4 backdrop-blur-md sm:px-6 lg:min-h-16 lg:px-8">
                     <button onClick={() => setOpen(true)} className="-ml-1 rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Buka menu"><Icon name="menu" /></button>
@@ -158,7 +163,7 @@ export default function AppLayout({ children }) {
                     </button>
                 </div>
 
-                <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-7">{children}</main>
+                <main className="mx-auto w-full max-w-7xl flex-1 px-3 pb-24 pt-3.5 sm:px-6 sm:pt-5 lg:px-8 lg:pb-10 lg:pt-7">{children}</main>
             </div>
 
             {/* Navigasi bawah (HP) */}

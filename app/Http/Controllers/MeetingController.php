@@ -28,7 +28,7 @@ class MeetingController extends Controller
             'location' => ['required', 'string', 'max:255'],
             'status' => ['required', Rule::in(['kantor', 'rapat_luar'])],
         ], [
-            'official_ids.required' => 'Pilih minimal satu pimpinan.',
+            'official_ids.required' => 'Pilih minimal satu Eselon 2.',
             'title.required' => 'Nama rapat wajib diisi.',
             'location.required' => 'Tempat rapat wajib diisi.',
             'end_time.after' => 'Jam selesai harus setelah jam mulai.',
@@ -65,7 +65,7 @@ class MeetingController extends Controller
             }
         });
 
-        return back()->with('success', "Rapat dijadwalkan untuk {$officials->count()} pimpinan.");
+        return back()->with('success', "Rapat dijadwalkan untuk {$officials->count()} Eselon 2.");
     }
 
     /** Batalkan rapat: hapus agenda rapat ini di semua peserta. */

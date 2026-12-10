@@ -90,19 +90,30 @@ export default function AgendaCalendar({ units, agendas, visibleUnits, showUnit,
 
     const api = () => calRef.current?.getApi();
 
+    // HP: tampilan Bulan hanya garis warna, jadi ketukan pada tanggal/agenda membuka tampilan Hari.
+    const [compact, setCompact] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
+    useEffect(() => {
+        const mq = window.matchMedia('(max-width: 767px)');
+        const on = () => setCompact(mq.matches);
+        mq.addEventListener('change', on);
+        return () => mq.removeEventListener('change', on);
+    }, []);
+    const openDay = (date) => api()?.changeView('timeGridDay', date);
+    const monthTap = (view) => compact && view.type === 'dayGridMonth';
+
     return (
         <>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-1.5">
-                    <button onClick={() => api()?.today()} className="kb">Hari ini</button>
-                    <button onClick={() => api()?.prev()} className="kb w-8 px-0" aria-label="Sebelumnya"><Icon name="left" className="h-4 w-4" strokeWidth={2.4} /></button>
-                    <button onClick={() => api()?.next()} className="kb w-8 px-0" aria-label="Berikutnya"><Icon name="right" className="h-4 w-4" strokeWidth={2.4} /></button>
-                    <div className="ml-2 min-w-[7rem] leading-tight">
-                        <p className="text-base font-bold capitalize text-gray-900">{title.main}</p>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 px-0.5 sm:px-0">
+                <div className="flex w-full items-center gap-1.5 sm:w-auto">
+                    <div className="order-first min-w-0 flex-1 leading-tight sm:order-none sm:ml-2 sm:min-w-[7rem] sm:flex-none">
+                        <p className="truncate text-base font-bold capitalize text-gray-900">{title.main}</p>
                         <p className="text-xs text-gray-400">{title.sub}</p>
                     </div>
+                    <button onClick={() => api()?.today()} className="kb sm:order-first">Hari ini</button>
+                    <button onClick={() => api()?.prev()} className="kb w-8 px-0 sm:order-first" aria-label="Sebelumnya"><Icon name="left" className="h-4 w-4" strokeWidth={2.4} /></button>
+                    <button onClick={() => api()?.next()} className="kb w-8 px-0 sm:order-first" aria-label="Berikutnya"><Icon name="right" className="h-4 w-4" strokeWidth={2.4} /></button>
                 </div>
-                <div className="seg">
+                <div className="seg seg-full">
                     {VIEWS.map(([v, l, cls]) => (
                         <button key={v} onClick={() => api()?.changeView(v)} className={cx(cls, activeView === v && 'aktif')}>{l}</button>
                     ))}
@@ -134,7 +145,8 @@ export default function AgendaCalendar({ units, agendas, visibleUnits, showUnit,
                     noEventsText="Tidak ada agenda pada rentang ini"
                     multiMonthMaxColumns={3}
                     multiMonthMinWidth={200}
-                    moreLinkText={(n) => `+${n} lagi`}
+                    moreLinkText={(n) => (compact ? `+${n}` : `+${n} lagi`)}
+                    moreLinkClick={compact ? 'timeGridDay' : 'popover'}
                     datesSet={onDatesSet}
                     dayHeaderContent={(arg) => {
                         const t = arg.view.type;
@@ -161,13 +173,19 @@ export default function AgendaCalendar({ units, agendas, visibleUnits, showUnit,
                         const { agenda, unit } = info.event.extendedProps;
                         info.el.title = `${unit?.name ?? ''}\n${agenda.title}\n${agenda.status === 'cuti' ? '' : `${agenda.location} · `}${STATUS[agenda.status].label}`;
                     }}
-                    eventClick={(info) => { info.jsEvent.preventDefault(); onOpen?.(info.event.extendedProps.agenda); }}
-                    dateClick={onDateClick ? (arg) => {
+                    eventClick={(info) => {
+                        info.jsEvent.preventDefault();
+                        if (monthTap(info.view)) return openDay(info.event.start);
+                        onOpen?.(info.event.extendedProps.agenda);
+                    }}
+                    dateClick={(arg) => {
+                        if (monthTap(arg.view)) return openDay(arg.date);
+                        if (!onDateClick) return;
                         const d = ymd(arg.date);
                         if (arg.allDay) return onDateClick({ date: d });
                         const m = arg.date.getHours() * 60 + arg.date.getMinutes();
                         onDateClick({ date: d, start_time: hm(m), end_time: hm(Math.min(m + 60, 23 * 60 + 59)) });
-                    } : undefined}
+                    }}
                 />
             </div>
         </>
@@ -179,7 +197,7 @@ export function DetailModal({ agenda, unit, onClose, note, canCancelMeeting = fa
     const cancelMeeting = async () => {
         const ok = await confirmDialog({
             title: 'Batalkan rapat ini?',
-            message: 'Rapat akan dihapus dari agenda semua pimpinan peserta.',
+            message: 'Rapat akan dihapus dari agenda semua Eselon 2 peserta.',
             detail: <b className="block font-semibold text-slate-900">{agenda.title}</b>,
             confirmText: 'Ya, batalkan',
         });
@@ -227,7 +245,7 @@ function Row({ icon, label, children }) {
 }
 
 /** Dropdown pilih unit: "Semua unit" atau satu biro. */
-export function UnitPicker({ units, value, onChange, myUnitId }) {
+export function UnitPicker({ units, value, onChange, myUnitId, className }) {
     const [open, setOpen] = useState(false);
     const ref = useRef(null);
     useEffect(() => {
@@ -239,19 +257,19 @@ export function UnitPicker({ units, value, onChange, myUnitId }) {
     const current = units.find((u) => u.id === value);
 
     return (
-        <div ref={ref} className="relative">
-            <button onClick={() => setOpen((v) => !v)} className="kb h-[34px] gap-2 pl-1.5 pr-2.5">
+        <div ref={ref} className={cx('relative', className)}>
+            <button onClick={() => setOpen((v) => !v)} className="kb h-[34px] w-full gap-2 pl-1.5 pr-2.5 sm:w-auto">
                 {current
                     ? <UnitIcon unit={current} size="xs" />
                     : <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-100 text-slate-500"><Icon name="users" className="h-3.5 w-3.5" /></span>}
-                {current ? current.name : 'Semua unit'}
+                <span className="min-w-0 flex-1 truncate text-left">{current ? current.name : 'Semua unit'}</span>
                 <Icon name="down" className={cx('h-3.5 w-3.5 text-slate-400 transition', open && 'rotate-180')} />
             </button>
             {open && (
-                <div className="animate-pop-in absolute right-0 z-30 mt-1.5 w-72 overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 shadow-xl">
+                <div className="animate-pop-in absolute left-0 z-30 mt-1.5 w-72 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 shadow-xl sm:left-auto sm:right-0">
                     <Opt on={value === 'all'} onClick={() => { onChange('all'); setOpen(false); }}
                         icon={<span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500"><Icon name="users" className="h-4 w-4" /></span>}
-                        title="Semua unit" sub="Tampilkan semua pimpinan" />
+                        title="Semua unit" sub="Tampilkan semua Eselon 2" />
                     <div className="my-1 border-t border-gray-100" />
                     {units.map((u) => (
                         <Opt key={u.id} on={value === u.id} onClick={() => { onChange(u.id); setOpen(false); }}

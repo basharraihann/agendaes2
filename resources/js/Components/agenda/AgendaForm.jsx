@@ -99,7 +99,7 @@ export default function AgendaForm({ open, agenda, defaults = {}, today, onClose
         const ok = await confirmDialog({
             title: fromSesmenko ? 'Hapus rapat dari TU Sesmenko?' : 'Hapus agenda ini?',
             message: fromSesmenko
-                ? 'Rapat ini dijadwalkan oleh TU Sesmenko. Jika dihapus, pimpinan Anda tidak lagi tercatat ikut rapat ini. Mohon koordinasikan dulu dengan TU Sesmenko.'
+                ? 'Rapat ini dijadwalkan oleh TU Sesmenko. Jika dihapus, Eselon 2 Anda tidak lagi tercatat ikut rapat ini. Mohon koordinasikan dulu dengan TU Sesmenko.'
                 : 'Agenda yang telah dihapus tidak dapat dikembalikan.',
             icon: fromSesmenko ? 'alert' : undefined,
             detail: (
@@ -226,7 +226,7 @@ function EntryFields({ entry: d, onChange, error, today, locations, titleSuggest
     return (
         <div className="space-y-5">
             {/* 1. Posisi pimpinan */}
-            <Section label={<>Posisi pimpinan<Req />{!d.status && <span className="ml-1 font-normal text-slate-400">— wajib dipilih</span>}</>} error={error('status')}>
+            <Section label={<>Posisi Eselon 2<Req />{!d.status && <span className="ml-1 font-normal text-slate-400">— wajib dipilih</span>}</>} error={error('status')}>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {STATUS_ORDER.map((s) => {
                         const on = d.status === s;
@@ -251,7 +251,7 @@ function EntryFields({ entry: d, onChange, error, today, locations, titleSuggest
             {!d.status && (
                 <p className="flex items-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-3.5 py-3 text-[12.5px] text-slate-500">
                     <Icon name="alert" className="h-4 w-4 shrink-0 text-amber-500" />
-                    Pilih posisi pimpinan dulu, baru isi kegiatan dan lokasi.
+                    Pilih posisi Eselon 2 dulu, baru isi kegiatan dan lokasi.
                 </p>
             )}
             {d.status && !isCuti && (

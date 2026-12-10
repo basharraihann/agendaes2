@@ -52,19 +52,19 @@ export default function Dashboard({ units, agendas, today, generatedAt }) {
             : `${inOffice} dari ${total} Eselon 2 berada di kantor`;
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-3.5 sm:space-y-6">
             <Head title="Dashboard" />
 
             {/* Sapaan */}
-            <Card className="relative overflow-hidden sm:p-6">
+            <Card className="relative overflow-hidden p-4 sm:p-6">
                 
                 <div className="pointer-events-none absolute -right-4 top-16 h-40 w-40 rounded-full bg-brand-100/60 blur-3xl" />
-                <div className="relative flex flex-wrap items-center justify-between gap-5">
+                <div className="relative flex flex-wrap items-center justify-between gap-4 sm:gap-5">
                     <div className="min-w-0">
-                        <p className="text-sm font-medium text-gray-500">{greeting(now.minutes)}, {firstName}</p>
-                        <h1 className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">{headline}</h1>
+                        <p className="text-[13px] font-medium text-gray-500 sm:text-sm">{greeting(now.minutes)}, {firstName}</p>
+                        <h1 className="mt-1 text-[19px] font-bold leading-snug text-gray-900 sm:text-2xl">{headline}</h1>
                         <StatusBreakdown rows={rows} className="mt-3" />
-                        <p className={cx('mt-3 text-xs', stale ? 'font-semibold text-red-600' : 'text-gray-400')}>
+                        <p className={cx('mt-3 text-[11.5px] sm:text-xs', stale ? 'font-semibold text-red-600' : 'text-gray-400')}>
                             {fmtDate(day)} · {stale ? `terakhir diperbarui ${fmtClock(generatedAt)} WIB, koneksi mungkin terputus` : `diperbarui otomatis, terakhir ${fmtClock(generatedAt)} WIB`}
                         </p>
                     </div>
@@ -88,10 +88,10 @@ export default function Dashboard({ units, agendas, today, generatedAt }) {
             </Card>
 
             {emptyRows.length > 0 && (
-                <div className="flex items-start gap-3 rounded-2xl border border-accent-200 bg-accent-50 px-5 py-4 text-sm text-accent-700">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-accent-600 ring-1 ring-inset ring-accent-200"><Icon name="alert" className="h-4 w-4" /></span>
-                    <p className="pt-1">
-                        <b>{emptyRows.map((r) => r.unit.name).join(', ')}</b> belum mengisi agenda hari ini sehingga posisi pimpinan belum diketahui.
+                <div className="flex items-start gap-3 rounded-2xl border border-accent-200 bg-accent-50 px-3.5 py-3 text-[13px] leading-relaxed text-accent-700 sm:px-5 sm:py-4 sm:text-sm">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-accent-600 sm:h-8 sm:w-8 ring-1 ring-inset ring-accent-200"><Icon name="alert" className="h-4 w-4" /></span>
+                    <p className="sm:pt-1">
+                        <b>{emptyRows.map((r) => r.unit.name).join(', ')}</b> belum mengisi agenda hari ini sehingga posisi Eselon 2 belum diketahui.
                         {user?.role === 'tu' && emptyRows.some((r) => r.unit.id === user.unit?.id) && <> <Link href="/kalender" className="font-semibold underline">Isi agenda sekarang</Link></>}
                     </p>
                 </div>
@@ -100,7 +100,7 @@ export default function Dashboard({ units, agendas, today, generatedAt }) {
             <AgendaBoard units={units} agendas={agendas} now={now} />
 
             {/* Alat bantu */}
-            <Card id="jadwalkan-rapat" className="scroll-mt-20 sm:p-6"><FindSlot units={units} agendas={agendas} today={today} now={now} canSchedule={!!user?.can_schedule} /></Card>
+            <Card id="jadwalkan-rapat" className="scroll-mt-20 p-4 sm:p-6"><FindSlot units={units} agendas={agendas} today={today} now={now} canSchedule={!!user?.can_schedule} /></Card>
         </div>
     );
 }
