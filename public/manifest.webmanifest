@@ -7,15 +7,16 @@
     "scope": "/",
     "display": "standalone",
     "orientation": "any",
-    "background_color": "#ffffff",
+    "background_color": "#0b1a33",
     "theme_color": "#172554",
     "icons": [
-        { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-        { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-        { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+        { "src": "/icons/icon-192.png?v=3", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/icon-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/maskable-192.png?v=3", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+        { "src": "/icons/maskable-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
     ],
     "shortcuts": [
-        { "name": "Kalender", "url": "/kalender", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-        { "name": "Mode layar TV", "url": "/tv", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+        { "name": "Kalender", "url": "/kalender", "icons": [{ "src": "/icons/icon-192.png?v=3", "sizes": "192x192" }] },
+        { "name": "Mode layar TV", "url": "/tv", "icons": [{ "src": "/icons/icon-192.png?v=3", "sizes": "192x192" }] }
     ]
 }

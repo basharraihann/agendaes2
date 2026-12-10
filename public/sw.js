@@ -5,7 +5,7 @@
  *   tampil pesan sederhana.
  * - Menerima push notification (pengingat pagi untuk TU).
  */
-const CACHE = 'agenda-v1';
+const CACHE = 'agenda-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -51,8 +51,8 @@ self.addEventListener('push', (event) => {
     try { data = event.data ? event.data.json() : {}; } catch { data = { body: event.data?.text() }; }
     event.waitUntil(self.registration.showNotification(data.title || 'Agenda Pimpinan', {
         body: data.body || '',
-        icon: '/icons/icon-192.png',
-        badge: '/icons/icon-192.png',
+        icon: '/icons/icon-192.png?v=3',
+        badge: '/icons/icon-192.png?v=3',
         tag: data.tag || 'agenda',
         renotify: true,
         data: { url: data.url || '/dashboard' },

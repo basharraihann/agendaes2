@@ -22,7 +22,7 @@
     <link rel="icon" type="image/png" href="/icons/favicon-32.png?v=2" sizes="32x32">
     <link rel="icon" type="image/png" href="/icons/favicon-96.png?v=2" sizes="96x96">
     <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Agenda Eselon 2">
     <link rel="preconnect" href="https://fonts.bunny.net">
