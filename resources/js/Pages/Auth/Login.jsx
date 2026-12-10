@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, Req, cx } from '../../Components/ui';
 import Icon from '../../Components/Icon';
 
-const inputCls = 'w-full rounded-xl border border-slate-200 bg-slate-50/70 py-[9px] pl-10 pr-3 text-[13.5px] focus:bg-white lg:bg-white lg:py-2 lg:text-[13.5px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100';
+const inputCls = 'w-full rounded-xl border border-slate-200 bg-slate-50/70 py-[clamp(9px,calc(9px+(100svh-760px)*.019),10.5px)] pl-10 pr-3 text-[13.5px] focus:bg-white lg:bg-white lg:py-2 lg:text-[13.5px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100';
 const UNITS = ['Inspektorat', 'Biro KBMN', 'Biro UHM', 'Biro SDMO', 'Biro HKS', 'Biro MKDI'];
 
 export default function Login() {
@@ -31,7 +31,7 @@ export default function Login() {
                     <MobileHero />
 
                     <div className="relative z-10 mx-auto -mt-6 w-full max-w-md px-4 lg:my-auto lg:max-w-[23.5rem] lg:px-0 lg:py-3">
-                      <div className="rounded-[26px] bg-white p-5 shadow-[0_24px_48px_-28px_rgba(15,23,42,.45),0_2px_6px_-2px_rgba(15,23,42,.06)] ring-1 ring-slate-200/60 sm:p-6 lg:rounded-3xl lg:p-6 [@media(max-height:760px)]:lg:p-5">
+                      <div className="rounded-[26px] bg-white shadow-[0_24px_48px_-28px_rgba(15,23,42,.45),0_2px_6px_-2px_rgba(15,23,42,.06)] ring-1 ring-slate-200/60 p-[clamp(20px,calc(20px+(100svh-760px)*.05),24px)] lg:rounded-3xl lg:p-6 [@media(max-height:760px)]:lg:p-5">
                         <div className="flex items-center gap-3">
                             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-gradient lg:h-10 lg:w-10 text-white shadow-md shadow-blue-600/25">
                                 <Icon name="calendar" className="h-[18px] w-[18px]" />
@@ -42,7 +42,7 @@ export default function Login() {
                             </div>
                         </div>
                         
-                        <form onSubmit={submit} className="mt-4 space-y-3 lg:mt-5">
+                        <form onSubmit={submit} className="mt-[clamp(16px,calc(16px+(100svh-760px)*.05),20px)] space-y-[clamp(12px,calc(12px+(100svh-760px)*.038),15px)] lg:mt-5 lg:space-y-3">
                             <label className="block">
                                 <span className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">Nama pengguna<Req /></span>
                                 <span className="relative block">
@@ -73,16 +73,16 @@ export default function Login() {
                                 Ingat saya di perangkat ini
                             </label>
 
-                            <Button type="submit" size="lg" className="h-11 w-full rounded-xl bg-brand-600 text-[15px] shadow-md shadow-blue-600/20 hover:bg-brand-700" disabled={form.processing}>
+                            <Button type="submit" size="lg" className="h-[clamp(44px,calc(44px+(100svh-760px)*.038),47px)] w-full rounded-xl bg-brand-600 lg:h-11 text-[15px] shadow-md shadow-blue-600/20 hover:bg-brand-700" disabled={form.processing}>
                                 {form.processing ? 'Memproses…' : 'Masuk'}
                             </Button>
                         </form>
 
-                        <div className="my-3.5 flex items-center gap-3 text-[11.5px] text-slate-400">
+                        <div className="my-[clamp(14px,calc(14px+(100svh-760px)*.038),17px)] flex items-center gap-3 text-[11.5px] text-slate-400 lg:my-3.5">
                             <span className="h-px flex-1 bg-slate-200" />atau<span className="h-px flex-1 bg-slate-200" />
                         </div>
 
-                        <Link href="/" className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2.5 transition hover:border-brand-200 hover:bg-white hover:shadow-sm">
+                        <Link href="/" className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-[clamp(10px,calc(10px+(100svh-760px)*.0125),11px)] transition hover:border-brand-200 lg:p-2.5 hover:bg-white hover:shadow-sm">
                             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100"><Icon name="eye" className="h-[18px] w-[18px]" /></span>
                             <span className="min-w-0 flex-1">
                                 <span className="block text-[13px] font-semibold text-slate-800">Lihat agenda tanpa masuk akun</span>

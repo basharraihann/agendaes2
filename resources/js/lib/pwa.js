@@ -34,6 +34,7 @@ export function useInstall() {
     };
 }
 
+const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const supported = () => typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
 function urlBase64ToUint8Array(base64) {
@@ -52,14 +53,16 @@ const post = (url, body) => fetch(url, {
 
 /**
  * Status push di perangkat ini.
- * state: 'unsupported' | 'denied' | 'off' | 'on' | 'loading'
+ * state: 'unsupported' | 'install' | 'denied' | 'off' | 'on' | 'loading'
+ * 'install': iPhone/iPad di Safari biasa; push baru tersedia setelah aplikasi dipasang ke layar utama.
  */
 export function usePush(vapidKey) {
     const [state, setState] = useState('loading');
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        if (!supported() || !vapidKey) { setState('unsupported'); return; }
+        if (!vapidKey) { setState('unsupported'); return; }
+        if (!supported()) { setState(isIos() && !isStandalone() ? 'install' : 'unsupported'); return; }
         if (Notification.permission === 'denied') { setState('denied'); return; }
         navigator.serviceWorker.ready
             .then((reg) => reg.pushManager.getSubscription())
