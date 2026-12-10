@@ -90,6 +90,10 @@ class MeetingController extends Controller
                     // Seharian: hanya bentrok bila sedang di luar kantor.
                     return $a->status !== 'kantor';
                 }
+                // Agenda "Kantor"/"Di kantor" berjam = sekadar hadir di kantor, tidak bentrok.
+                if ($a->status === 'kantor' && in_array(mb_strtolower(trim($a->title)), ['di kantor', 'kantor'], true)) {
+                    return false;
+                }
                 $aStart = substr($a->start_time, 0, 5);
                 $aEnd = $a->end_time ? substr($a->end_time, 0, 5) : date('H:i', strtotime($aStart) + 7200);
 

@@ -23,7 +23,9 @@ export function sayStatus(st) {
     }
 }
 
-export const isOfficeDay = (a) => a.status === 'kantor' && (a.title ?? '').trim().toLowerCase() === 'di kantor' && !a.start_time;
+/** Agenda "Di kantor"/"Kantor" berarti sekadar hadir di kantor, bukan kegiatan yang membuat sibuk. */
+export const isOfficePresence = (a) => a.status === 'kantor' && ['di kantor', 'kantor'].includes((a.title ?? '').trim().toLowerCase());
+export const isOfficeDay = (a) => isOfficePresence(a) && !a.start_time;
 
 export const isOut = (status) => status === 'rapat_luar' || status === 'dinas_luar' || status === 'cuti';
 
@@ -116,6 +118,8 @@ export function busyIntervals(list, { travel = 0 } = {}) {
             if (isOut(a.status)) busy.push([0, 1440]);
             continue;
         }
+        // "Kantor 09.00–16.00" = ada di kantor pada jam itu, jadi justru tersedia.
+        if (isOfficePresence(a)) continue;
         const pad = isOut(a.status) ? travel : 0;
         busy.push([Math.max(0, a.slot.start - pad), Math.min(1440, a.slot.end + pad)]);
     }
@@ -175,7 +179,7 @@ export function buildWaRecap({ units, agendas, date, generatedAt, fmtClock, titl
             lines.push('_belum diisi_');
         } else {
             for (const a of list) {
-                if (a.slot.allDay && a.status === 'kantor' && a.title === 'Di kantor') {
+                if (a.slot.allDay && isOfficeDay(a)) {
                     lines.push('• Di kantor seharian');
                     continue;
                 }
