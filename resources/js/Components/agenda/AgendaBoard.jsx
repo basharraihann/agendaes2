@@ -160,7 +160,7 @@ function Note({ icon, children }) {
     );
 }
 
-/** Rentang beberapa hari: dikelompokkan per tanggal; "di kantor seharian" disembunyikan karena itu kondisi biasa. */
+/** Rentang beberapa hari: semua agenda (termasuk "di kantor seharian") dikelompokkan per tanggal. */
 function RangeList({ unit, agendas, now, span }) {
     const days = useMemo(() => {
         if (!unit.official) return [];
@@ -169,7 +169,7 @@ function RangeList({ unit, agendas, now, span }) {
         for (let i = 0; i < span; i++) {
             const d = addDays(now.date, i);
             // Agenda beberapa hari cukup tampil sekali, di hari pertama yang masuk rentang.
-            const list = agendasOn(agendas, unit.official.id, d).filter((a) => !isOfficeDay(a) && !seen.has(a.id));
+            const list = agendasOn(agendas, unit.official.id, d).filter((a) => !seen.has(a.id));
             list.forEach((a) => seen.add(a.id));
             if (list.length) out.push({ date: d, list });
         }
@@ -180,7 +180,7 @@ function RangeList({ unit, agendas, now, span }) {
     return (
         <>
             <div className="scrollbar-thin max-h-[360px] flex-1 space-y-3.5 overflow-y-auto px-5 pb-4 pt-4">
-                {!days.length && <Note icon="office">Tidak ada agenda di luar kantor pada rentang ini.</Note>}
+                {!days.length && <Note icon="office">Belum ada agenda pada rentang ini.</Note>}
                 {days.map(({ date, list }) => {
                     const rel = relativeDay(date, now.date);
                     const [dn, ...rest] = fmtDateShort(date).split(' ');
@@ -200,7 +200,7 @@ function RangeList({ unit, agendas, now, span }) {
             </div>
             <div className="flex items-center gap-1.5 border-t border-slate-100 bg-slate-50/70 px-5 py-2.5 text-[11.5px] text-slate-500">
                 <Icon name="calendar" className="h-3.5 w-3.5 text-slate-400" />
-                <b className="font-semibold text-slate-700">{total}</b> agenda di luar kantor pada rentang ini
+                <b className="font-semibold text-slate-700">{total}</b> agenda pada rentang ini
             </div>
         </>
     );

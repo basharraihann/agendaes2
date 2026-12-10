@@ -93,6 +93,16 @@ html, body { background: var(--color-canvas); color: #0f172a; -webkit-tap-highli
 #kal .fc-daygrid-day.fc-day-today { background: #f5f9ff; box-shadow: inset 0 3px 0 #2563eb; }
 #kal .fc-day-today .fc-daygrid-day-number { color: #2563eb; }
 #kal .fc-daygrid-event { margin: 2px 5px 0; padding: 0; white-space: normal; }
+
+/* Sabtu & Minggu: merah, supaya tidak salah pilih tanggal */
+#kal .fc-col-header-cell.fc-day-sat .fc-col-header-cell-cushion, #kal .fc-col-header-cell.fc-day-sun .fc-col-header-cell-cushion,
+#kal .fc-day-sat .dh-n, #kal .fc-day-sat .dh-d, #kal .fc-day-sun .dh-n, #kal .fc-day-sun .dh-d,
+#kal .fc-day-sat .fc-daygrid-day-number, #kal .fc-day-sun .fc-daygrid-day-number { color: #e11d48; }
+#kal .fc-day-other.fc-day-sat .fc-daygrid-day-number, #kal .fc-day-other.fc-day-sun .fc-daygrid-day-number { color: #fda4af; }
+#kal .fc-daygrid-day.fc-day-sat:not(.fc-day-today), #kal .fc-daygrid-day.fc-day-sun:not(.fc-day-today),
+#kal .fc-timegrid-col.fc-day-sat:not(.fc-day-today), #kal .fc-timegrid-col.fc-day-sun:not(.fc-day-today) { background: #fff5f6; }
+#kal .fc-day-sat .fc-list-day-cushion, #kal .fc-day-sun .fc-list-day-cushion { color: #e11d48; }
+#kal .fc-day-today .fc-daygrid-day-number, #kal .fc-day-today .dh-n, #kal .fc-day-today .dh-d { color: #1d4ed8; }
 #kal .fc-daygrid-dot-event .fc-daygrid-event-dot { display: none; }
 #kal .fc-daygrid-more-link { font-size: .7rem; color: #2563eb; font-weight: 600; margin: 2px 7px; }
 #kal .fc-daygrid-day:hover { background-color: #fafcff; }

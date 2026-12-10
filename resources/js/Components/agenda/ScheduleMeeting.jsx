@@ -12,7 +12,7 @@ const toMin = (t) => { const [h, m] = (t || '0:0').split(':').map(Number); retur
  * jam awal = awal rentang yang tersedia, lama = durasi yang dipilih.
  * Disimpan sebagai agenda di setiap pimpinan peserta sekaligus.
  */
-export default function ScheduleMeeting({ open, onClose, date, window: win, duration, units }) {
+export default function ScheduleMeeting({ open, onClose, date, window: win, duration, units, skipped = [] }) {
     const startMin = win?.[0] ?? 9 * 60;
     const form = useForm({
         title: '',
@@ -56,6 +56,12 @@ export default function ScheduleMeeting({ open, onClose, date, window: win, dura
                             </span>
                         ))}
                     </div>
+                    {skipped.length > 0 && (
+                        <p className="mt-2 flex items-start gap-1.5 rounded-lg bg-accent-50 px-2.5 py-2 text-[11.5px] leading-snug text-accent-700">
+                            <Icon name="info" className="mt-px h-3.5 w-3.5 shrink-0" />
+                            <span>Tidak diikutkan karena jadwalnya bentrok: <b>{skipped.join(', ')}</b>.</span>
+                        </p>
+                    )}
                     {form.errors.official_ids && <p className="mt-1.5 text-[12.5px] text-red-600">{form.errors.official_ids}</p>}
                 </div>
 
@@ -91,7 +97,7 @@ export default function ScheduleMeeting({ open, onClose, date, window: win, dura
                         <TimePicker label="Selesai" value={d.end_time} onChange={(v) => form.setData('end_time', v)} />
                     </div>
                     {win && <p className={cx('mt-2 text-[11.5px]', outside ? 'font-medium text-accent-700' : 'text-slate-500')}>
-                        {outside ? 'Perhatian: jam ini di luar rentang yang tersedia untuk semua peserta' : 'Semua peserta tersedia'} ({minToHm(win[0])}–{minToHm(win[1])}).
+                        {outside ? 'Perhatian: jam ini di luar rentang yang tersedia untuk peserta' : 'Semua peserta terpilih tersedia'} ({minToHm(win[0])}–{minToHm(win[1])}).
                     </p>}
                     {form.errors.end_time && <p className="mt-1.5 text-[12.5px] text-red-600">{form.errors.end_time}</p>}
                 </div>

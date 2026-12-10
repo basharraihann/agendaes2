@@ -42,7 +42,7 @@ function payload(e) {
         status: e.status,
         // Cuti tidak butuh kegiatan & lokasi.
         title: cuti ? 'Cuti' : e.title,
-        location: cuti ? '-' : e.location,
+        location: cuti ? '-' : e.status === 'kantor' ? 'Kantor' : e.location,
         start_date: e.start_date,
         end_date: e.multiDay ? e.end_date : e.start_date,
         start_time: e.allDay || cuti ? null : e.start_time || null,
@@ -83,6 +83,7 @@ export default function AgendaForm({ open, agenda, defaults = {}, today, onClose
 
     const submit = (e) => {
         e?.preventDefault();
+        if (agenda?.meeting_uid) return; // rapat TU Sesmenko tidak dapat diubah
         const opts = { preserveScroll: true, preserveState: true, onSuccess: () => onClose() };
         if (isEdit) {
             form.transform((data) => payload(data.entries[0]));
@@ -94,13 +95,18 @@ export default function AgendaForm({ open, agenda, defaults = {}, today, onClose
     };
 
     const remove = async () => {
+        const fromSesmenko = !!agenda.meeting_uid;
         const ok = await confirmDialog({
-            title: 'Hapus agenda ini?',
-            message: 'Agenda yang telah dihapus tidak dapat dikembalikan.',
+            title: fromSesmenko ? 'Hapus rapat dari TU Sesmenko?' : 'Hapus agenda ini?',
+            message: fromSesmenko
+                ? 'Rapat ini dijadwalkan oleh TU Sesmenko. Jika dihapus, pimpinan Anda tidak lagi tercatat ikut rapat ini. Mohon koordinasikan dulu dengan TU Sesmenko.'
+                : 'Agenda yang telah dihapus tidak dapat dikembalikan.',
+            icon: fromSesmenko ? 'alert' : undefined,
             detail: (
                 <>
                     <b className="block font-semibold text-slate-900">{agenda.status === 'cuti' ? 'Cuti' : agenda.title}</b>
                     <span className="text-[12px] text-slate-500">{fmtPicked(agenda.start_date)}{agenda.start_time && ` · ${agenda.start_time.replace(':', '.')} WIB`}</span>
+                    {fromSesmenko && <span className="mt-1.5 block text-[12px] font-semibold text-amber-700">Dibuat oleh TU Sesmenko</span>}
                 </>
             ),
             confirmText: 'Ya, hapus',
@@ -110,6 +116,8 @@ export default function AgendaForm({ open, agenda, defaults = {}, today, onClose
     };
 
     const n = entries.length;
+    // Rapat dari TU Sesmenko: unit hanya boleh melihat & menghapus, tidak mengubah.
+    const locked = !!agenda?.meeting_uid;
     const footer = (
         <div className="flex items-center gap-2">
             {isEdit && (
@@ -119,20 +127,44 @@ export default function AgendaForm({ open, agenda, defaults = {}, today, onClose
                 </button>
             )}
             <span className="flex-1" />
-            <Button variant="ghost" size="sm" onClick={onClose}>Batal</Button>
-            <Button size="sm" onClick={submit} disabled={form.processing} className="min-w-[120px]">
-                {form.processing ? 'Menyimpan…' : isEdit ? 'Simpan perubahan' : n > 1 ? `Simpan ${n} agenda` : 'Simpan agenda'}
-            </Button>
+            <Button variant="ghost" size="sm" onClick={onClose}>{locked ? 'Tutup' : 'Batal'}</Button>
+            {!locked && (
+                <Button size="sm" onClick={submit} disabled={form.processing} className="min-w-[120px]">
+                    {form.processing ? 'Menyimpan…' : isEdit ? 'Simpan perubahan' : n > 1 ? `Simpan ${n} agenda` : 'Simpan agenda'}
+                </Button>
+            )}
         </div>
     );
 
     return (
         <Modal open={open} onClose={onClose} wide footer={footer}
-            title={isEdit ? 'Ubah agenda' : n > 1 ? `Tambah ${n} agenda` : 'Tambah agenda'}
+            title={locked ? 'Rapat dari TU Sesmenko' : isEdit ? 'Ubah agenda' : n > 1 ? `Tambah ${n} agenda` : 'Tambah agenda'}
             subtitle={subtitle}
-            icon={<span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100"><Icon name={isEdit ? 'edit' : 'plus'} className="h-[18px] w-[18px]" /></span>}>
+            icon={<span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100"><Icon name={locked ? "users" : isEdit ? "edit" : "plus"} className="h-[18px] w-[18px]" /></span>}>
             <form onSubmit={submit} className="space-y-4">
-                {entries.map((entry, i) => (
+                {agenda?.meeting_uid && (
+                    <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[12.5px] leading-snug text-amber-800">
+                        <Icon name="alert" className="mt-px h-4 w-4 shrink-0" />
+                        <span><b>Rapat ini dibuat oleh TU Sesmenko</b> sehingga tidak dapat diubah, hanya dapat dihapus. Sebelum menghapus, mohon koordinasikan dulu dengan TU Sesmenko.</span>
+                    </p>
+                )}
+                {locked && (
+                    <dl className="divide-y divide-slate-100 rounded-xl border border-slate-200 text-[13px]">
+                        {[
+                            ['Kegiatan', agenda.title],
+                            ['Posisi', STATUS[agenda.status]?.label ?? agenda.status],
+                            ['Lokasi', agenda.location],
+                            ['Tanggal', fmtPicked(agenda.start_date)],
+                            ['Jam', agenda.start_time ? `${agenda.start_time.replace(':', '.')}${agenda.end_time ? `–${agenda.end_time.replace(':', '.')}` : ''} WIB` : 'Seharian'],
+                        ].map(([k, v]) => (
+                            <div key={k} className="flex gap-3 px-3.5 py-2.5">
+                                <dt className="w-20 shrink-0 text-slate-400">{k}</dt>
+                                <dd className="min-w-0 flex-1 font-medium text-slate-800">{v}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                )}
+                {!locked && entries.map((entry, i) => (
                     n > 1 ? (
                         <div key={entry.key} className="rounded-2xl border border-slate-200 bg-white">
                             <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-2.5">
@@ -178,7 +210,13 @@ function EntryFields({ entry: d, onChange, error, today, locations, titleSuggest
     const dateChips = [today, addDays(today, 1), addDays(today, 2)];
 
     const setStartDate = (v) => onChange((p) => ({ start_date: v, end_date: !p.multiDay || p.end_date < v ? v : p.end_date }));
-    const setStatus = (s) => onChange(s === 'dinas_luar' || s === 'cuti' ? { status: s, multiDay: true, allDay: true } : { status: s });
+    // "Di kantor" → lokasi otomatis Kantor (terkunci). Pindah dari kantor ke posisi lain → lokasi dikosongkan agar diisi ulang.
+    const setStatus = (s) => {
+        const loc = s === 'kantor' ? { location: 'Kantor' } : d.status === 'kantor' && d.location === 'Kantor' ? { location: '' } : {};
+        // "Lebih dari 1 hari" tidak dinyalakan otomatis: tetap mengikuti toggle yang diklik TU.
+        onChange(s === 'dinas_luar' || s === 'cuti' ? { status: s, allDay: true, ...loc } : { status: s, ...loc });
+    };
+    const isKantor = d.status === 'kantor';
     const toggleAllDay = () => onChange((p) => (p.allDay && !p.start_time
         ? { allDay: false, start_time: '09:00', end_time: '10:00' }
         : { allDay: !p.allDay }));
@@ -209,8 +247,14 @@ function EntryFields({ entry: d, onChange, error, today, locations, titleSuggest
                 </div>
             </Section>
 
-            {/* 2. Kegiatan & lokasi (tidak perlu untuk cuti) */}
-            {!isCuti && (
+            {/* 2. Kegiatan & lokasi: baru muncul setelah posisi dipilih (tidak perlu untuk cuti) */}
+            {!d.status && (
+                <p className="flex items-center gap-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-3.5 py-3 text-[12.5px] text-slate-500">
+                    <Icon name="alert" className="h-4 w-4 shrink-0 text-amber-500" />
+                    Pilih posisi pimpinan dulu, baru isi kegiatan dan lokasi.
+                </p>
+            )}
+            {d.status && !isCuti && (
                 <>
                     <Section label={<>Kegiatan<Req /></>} error={error('title')}>
                         <input list={listId} autoFocus={autoFocus} placeholder="Contoh: Rapat koordinasi anggaran" className={inputCls}
@@ -221,9 +265,14 @@ function EntryFields({ entry: d, onChange, error, today, locations, titleSuggest
                     <Section label={<>Lokasi<Req /></>} error={error('location')}>
                         <div className="relative">
                             <Icon name="pin" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                            <input placeholder="Ketik lokasi atau pilih dari daftar di bawah" value={d.location} onChange={(e) => onChange({ location: e.target.value })} className={cx(inputCls, 'pl-9')} />
+                            {isKantor ? (
+                                <input value="Kantor" readOnly disabled title="Posisi Di kantor, lokasi otomatis Kantor" className={cx(inputCls, 'cursor-not-allowed bg-slate-100 pl-9 text-slate-600')} />
+                            ) : (
+                                <input placeholder="Ketik lokasi atau pilih dari daftar di bawah" value={d.location} onChange={(e) => onChange({ location: e.target.value })} className={cx(inputCls, 'pl-9')} />
+                            )}
                         </div>
-                        {locations.length > 0 && (
+                        {isKantor && <p className="mt-1.5 text-[11.5px] text-slate-400">Posisi Di kantor, lokasi otomatis Kantor.</p>}
+                        {!isKantor && locations.length > 0 && (
                             <div className="mt-2 flex flex-wrap gap-1.5">
                                 {locations.map((l) => (
                                     <button key={l.location} type="button" onClick={() => onChange({ location: l.location })}

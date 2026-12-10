@@ -10,7 +10,7 @@ const DURATIONS = [[30, '30 mnt'], [60, '1 jam'], [90, '1,5 jam'], [120, '2 jam'
 
 /** Cari jam ketika semua pejabat terpilih ada di kantor dan tidak sedang berkegiatan (hari kerja, 7 hari ke depan). */
 export default function FindSlot({ units, agendas, today, now, canSchedule = false }) {
-    const [scheduling, setScheduling] = useState(null); // [mulai, akhir] rentang yang dipilih untuk dijadwalkan
+    const [scheduling, setScheduling] = useState(null); // { win: [mulai, akhir], units } yang dipilih untuk dijadwalkan
     const withOfficial = units.filter((u) => u.official);
     const [date, setDate] = useState(today);
     const weekend = [0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay());
@@ -125,7 +125,7 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
                                             <span className="block text-[11px] text-gray-500">Semua {picked.size} orang bisa</span>
                                         </span>
                                         {canSchedule && (
-                                            <button type="button" onClick={() => setScheduling([s, e])}
+                                            <button type="button" onClick={() => setScheduling({ win: [s, e], units: withOfficial.filter((u) => picked.has(u.id)) })}
                                                 className="shrink-0 rounded-lg bg-brand-600 px-2.5 py-1.5 text-[11.5px] font-semibold text-white transition hover:bg-brand-700">
                                                 Jadwalkan
                                             </button>
@@ -137,7 +137,7 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
                         </>
                     ) : (
                         <>
-                            <p className="mb-2 text-[13px] font-medium text-gray-700">Belum ada jam yang sesuai untuk semua peserta. Pilihan terdekat:</p>
+                            <p className="mb-2 text-[13px] font-medium text-gray-700">Belum ada jam yang sesuai untuk semua peserta. Pilihan terdekat{canSchedule && ' (rapat tetap bisa dijadwalkan untuk pimpinan yang bisa)'}:</p>
                             <ul className="space-y-2">
                                 {result.best.map((b) => (
                                     <li key={b.start} className="rounded-xl border border-gray-200 bg-white px-3 py-2.5">
@@ -147,6 +147,13 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
                                         </div>
                                         <Who ok names={b.avail} unknown={result.unknown} />
                                         <Who names={b.missing} />
+                                        {canSchedule && b.avail.length > 0 && (
+                                            <button type="button"
+                                                onClick={() => setScheduling({ win: [b.start, b.end], units: withOfficial.filter((u) => picked.has(u.id) && b.avail.includes(u.name)), skipped: b.missing })}
+                                                className="mt-2.5 w-full rounded-lg bg-brand-600 px-2.5 py-1.5 text-[11.5px] font-semibold text-white transition hover:bg-brand-700">
+                                                Jadwalkan untuk {b.avail.length} yang bisa
+                                            </button>
+                                        )}
                                     </li>
                                 ))}
                             </ul>
@@ -154,8 +161,8 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
                         </>
                     )}
                     {scheduling && (
-                        <ScheduleMeeting open onClose={() => setScheduling(null)} date={date} window={scheduling} duration={duration}
-                            units={withOfficial.filter((u) => picked.has(u.id))} />
+                        <ScheduleMeeting open onClose={() => setScheduling(null)} date={date} window={scheduling.win} duration={duration}
+                            units={scheduling.units} skipped={scheduling.skipped} />
                     )}
                     {result?.unknown.length > 0 && !tooLate && (
                         <p className="mt-3 flex items-start gap-1.5 rounded-lg bg-accent-50 px-2.5 py-2 text-[11px] leading-snug text-accent-700">

@@ -107,6 +107,7 @@ class TuAgendaController extends Controller
     public function update(Request $request, Agenda $agenda)
     {
         $this->authorizeUnit($request, $agenda);
+        abort_if($agenda->meeting_uid, 403, 'Rapat ini dibuat oleh TU Sesmenko sehingga tidak dapat diubah, hanya dapat dihapus.');
 
         $agenda->update([...$this->validated($request), 'updated_by' => $request->user()->id]);
 
@@ -137,6 +138,11 @@ class TuAgendaController extends Controller
      */
     public static function normalize(array $input, string $prefix = ''): array
     {
+        // Posisi "Di kantor" lokasinya selalu Kantor.
+        if (($input['status'] ?? null) === 'kantor') {
+            $input['location'] = 'Kantor';
+        }
+
         $validator = Validator::make($input, [
             'title' => ['required', 'string', 'max:255'],
             'location' => ['required', 'string', 'max:255'],
