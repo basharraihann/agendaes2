@@ -59,7 +59,7 @@ export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
 
             {/* Bar atas */}
             <header className="sticky top-0 z-20 border-b border-slate-200/70 bg-white/90 backdrop-blur-md">
-                <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+                <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6 lg:px-8">
                     <img src="/images/logo-kemenko.webp" alt="Kementerian Koordinator Bidang Pangan Republik Indonesia" className="h-8 w-auto sm:h-9" />
                     <span className="flex-1" />
                     <InstallButton compact />
@@ -67,8 +67,8 @@ export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
                         <Icon name="tv" className="h-4 w-4" />Mode TV
                     </a>
                     {user ? (
-                        <Link href="/dashboard" className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 text-sm font-semibold text-white transition hover:bg-brand-700">
-                            <Icon name="dashboard" className="h-4 w-4" />Buka dashboard
+                        <Link href="/dashboard" className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand-600 px-3 text-sm font-semibold text-white sm:px-3.5 transition hover:bg-brand-700">
+                            <Icon name="dashboard" className="h-4 w-4" /><span className="hidden sm:inline">Buka dashboard</span><span className="sm:hidden">Dashboard</span>
                         </Link>
                     ) : (
                         <Link href="/login" className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
@@ -78,21 +78,25 @@ export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
                 </div>
             </header>
 
-            <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <main className="mx-auto max-w-7xl space-y-3.5 px-3 py-3.5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
                 {/* Ringkasan */}
-                <div className="relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
+                <div className="relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
                     <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-brand-100/60 blur-3xl" />
-                    <div className="relative flex flex-wrap items-start justify-between gap-5">
-                        <div className="min-w-0">
-                            <p className="text-sm font-medium text-gray-500">{fmtDate(now.date)}</p>
-                            <h1 className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
+                    <div className="relative flex flex-wrap items-start justify-between gap-x-5 gap-y-1">
+                        <div className="min-w-0 flex-1">
+                            <div className="flex items-baseline justify-between gap-3">
+                                <p className="text-[12.5px] font-medium text-gray-500 sm:text-sm">{fmtDate(now.date)}</p>
+                                {/* Jam: di HP sebaris dengan tanggal */}
+                                <p className="shrink-0 text-[15px] font-bold text-gray-900 tabular sm:hidden">{minToHm(now.minutes)}<span className="ml-1 text-[11px] font-semibold text-gray-400">WIB</span></p>
+                            </div>
+                            <h1 className="mt-1 text-[19px] font-bold leading-snug text-gray-900 sm:text-2xl">
                                 {inOffice === units.length ? 'Seluruh Eselon 2 berada di kantor' : `${inOffice} dari ${units.length} Eselon 2 berada di kantor`}
                             </h1>
-                            <StatusBreakdown rows={rows} className="mt-3" />
+                            <StatusBreakdown rows={rows} className="mt-2.5 sm:mt-3" />
                         </div>
-                        <div className="text-right">
-                            <p className="text-3xl font-bold text-gray-900 tabular sm:text-4xl">{minToHm(now.minutes)}<span className="ml-1 text-sm font-semibold text-gray-400">WIB</span></p>
-                            <p className={cx('mt-1 text-xs', stale ? 'font-semibold text-red-600' : 'text-gray-400')}>
+                        <div className="w-full sm:w-auto sm:text-right">
+                            <p className="hidden text-4xl font-bold text-gray-900 tabular sm:block">{minToHm(now.minutes)}<span className="ml-1 text-sm font-semibold text-gray-400">WIB</span></p>
+                            <p className={cx('mt-2 text-[11.5px] sm:mt-1 sm:text-xs', stale ? 'font-semibold text-red-600' : 'text-gray-400')}>
                                 {stale ? `Terakhir diperbarui ${fmtClock(generatedAt)} WIB, koneksi mungkin terputus` : `Diperbarui otomatis · ${fmtClock(generatedAt)} WIB`}
                             </p>
                         </div>
@@ -100,11 +104,11 @@ export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
                 </div>
 
                 {/* Tab tampilan */}
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div role="tablist" className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+                    <div role="tablist" className="grid w-full grid-cols-2 rounded-xl border border-slate-200 bg-white p-1 shadow-sm sm:inline-flex sm:w-auto">
                         {TABS.map(([k, label, icon]) => (
                             <button key={k} role="tab" aria-selected={tab === k} onClick={() => chooseTab(k)}
-                                className={cx('inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition',
+                                className={cx('inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition',
                                     tab === k ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800')}>
                                 <Icon name={icon} className="h-4 w-4" />{label}
                             </button>
@@ -116,7 +120,7 @@ export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
                 {tab === 'kartu' ? (
                     <AgendaBoard units={units} agendas={agendas} now={now} title="Agenda Kepala Biro & Inspektur" />
                 ) : (
-                    <section className="rounded-2xl border border-gray-100 bg-white p-3 shadow-sm sm:p-4">
+                    <section className="rounded-2xl border border-gray-100 bg-white p-2.5 shadow-sm sm:p-4">
                         <AgendaCalendar units={units} agendas={calendar.agendas} visibleUnits={visibleUnits} showUnit={unitFilter === 'all'}
                             initialView={calView} initialDate={now.date} onRange={onRange} onOpen={setDetail} />
                         <Legend className="mt-4 border-t border-gray-100 pt-3" />
@@ -125,7 +129,7 @@ export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
 
                 <DetailModal agenda={detail} unit={detail ? unitByOfficial[detail.official_id] : null} onClose={() => setDetail(null)} />
 
-                <p className="pb-4 text-center text-xs text-gray-400">
+                <p className="px-2 pb-4 text-center text-[11.5px] leading-relaxed text-gray-400 sm:text-xs">
                     Posisi pimpinan ditentukan berdasarkan agenda yang diisi oleh TU masing-masing unit, bukan berdasarkan data absensi.
                 </p>
             </main>

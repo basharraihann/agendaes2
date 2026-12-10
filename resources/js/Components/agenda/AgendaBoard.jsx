@@ -28,28 +28,28 @@ export default function AgendaBoard({ units, agendas, now, title = 'Agenda pimpi
         : `${fmtDateShort(now.date)} – ${fmtDateShort(last)}`;
 
     return (
-        <section className={cx('rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6', className)}>
-            <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
-                <div className="flex min-w-0 items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100"><Icon name="users" className="h-[18px] w-[18px]" /></span>
+        <section className={cx('rounded-2xl border border-gray-100 bg-white p-3.5 shadow-sm sm:p-6', className)}>
+            <div className="mb-3.5 flex flex-wrap items-start justify-between gap-3 sm:mb-5">
+                <div className="flex min-w-0 items-start gap-3 px-0.5 sm:px-0">
+                    <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100 sm:flex"><Icon name="users" className="h-[18px] w-[18px]" /></span>
                     <div className="min-w-0">
-                        <h2 className="font-semibold text-gray-900">{title}</h2>
-                        <p className="text-sm text-gray-500">
+                        <h2 className="text-[15px] font-semibold text-gray-900 sm:text-base">{title}</h2>
+                        <p className="text-[12.5px] text-gray-500 sm:text-sm">
                             {span === 1 ? 'Posisi terkini setiap pimpinan beserta jadwal hari ini.' : `Posisi terkini beserta jadwal ${SPANS.find(([n]) => n === span)?.[1]} ke depan.`}
-                            <span className="ml-1 text-gray-400">({rangeLabel})</span>
+                            <span className="block whitespace-nowrap text-gray-400 sm:ml-1 sm:inline">({rangeLabel})</span>
                         </p>
                     </div>
                 </div>
-                <div className="inline-flex rounded-xl border border-gray-200 bg-white p-1 shadow-sm">
+                <div className="grid w-full grid-cols-4 rounded-xl border border-gray-200 bg-white p-1 shadow-sm sm:inline-flex sm:w-auto">
                     {SPANS.map(([n, l]) => (
                         <button key={n} type="button" onClick={() => choose(n)}
-                            className={cx('rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition', span === n ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800')}>
+                            className={cx('rounded-lg px-2 py-1.5 text-[12.5px] font-semibold transition sm:px-3', span === n ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800')}>
                             {l}
                         </button>
                     ))}
                 </div>
             </div>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {units.map((u) => <UnitCard key={u.id} unit={u} agendas={agendas} now={now} span={span} />)}
             </div>
         </section>
@@ -68,7 +68,7 @@ function UnitCard({ unit, agendas, now, span }) {
     return (
         <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,.04)] transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_14px_32px_-16px_rgba(30,64,175,.28)]">
             {/* Kepala kartu */}
-            <div className="px-5 pb-4 pt-5">
+            <div className="px-4 pb-3 pt-4 sm:px-5 sm:pb-4 sm:pt-5">
                 <div className="relative flex items-start gap-3.5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                         <Icon name={meta.icon} className="h-5 w-5" strokeWidth={1.6} />
@@ -81,7 +81,7 @@ function UnitCard({ unit, agendas, now, span }) {
             </div>
 
             {/* Posisi saat ini */}
-            <div className="px-5">
+            <div className="px-4 sm:px-5">
                 <div className="relative overflow-hidden rounded-xl border border-slate-200/80 bg-white py-3 pl-4 pr-3.5 shadow-[0_1px_2px_rgba(15,23,42,.04)]">
                     <span className={cx('absolute inset-y-0 left-0 w-1', S.bar)} />
                     <div className="flex items-center gap-3">
@@ -122,7 +122,7 @@ function TodayTimeline({ list, st, now, unit }) {
 
     return (
         <>
-            <div className="flex-1 px-5 pb-4 pt-4">
+            <div className="flex-1 px-4 pb-4 pt-3.5 sm:px-5 sm:pt-4">
                 <SectionLabel>Jadwal hari ini</SectionLabel>
                 {st.code === 'kosong' ? (
                     <Note icon="alert">Jadwal hari ini belum diisi oleh TU {unit.name}.</Note>
@@ -132,7 +132,7 @@ function TodayTimeline({ list, st, now, unit }) {
                     <AgendaList items={items} date={now.date} nowMin={now.minutes} currentId={st.current?.id} />
                 )}
             </div>
-            <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 px-5 py-2.5 text-[11.5px] text-slate-500">
+            <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 px-4 py-2.5 sm:px-5 text-[11.5px] text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
                     <Icon name="calendar" className="h-3.5 w-3.5 text-slate-400" />
                     <b className="font-semibold text-slate-700">{items.length}</b> agenda
@@ -179,7 +179,7 @@ function RangeList({ unit, agendas, now, span }) {
 
     return (
         <>
-            <div className="scrollbar-thin max-h-[360px] flex-1 space-y-3.5 overflow-y-auto px-5 pb-4 pt-4">
+            <div className="scrollbar-thin max-h-[360px] flex-1 space-y-3.5 overflow-y-auto px-4 pb-4 pt-3.5 sm:px-5 sm:pt-4">
                 {!days.length && <Note icon="office">Belum ada agenda pada rentang ini.</Note>}
                 {days.map(({ date, list }) => {
                     const rel = relativeDay(date, now.date);
@@ -198,7 +198,7 @@ function RangeList({ unit, agendas, now, span }) {
                     );
                 })}
             </div>
-            <div className="flex items-center gap-1.5 border-t border-slate-100 bg-slate-50/70 px-5 py-2.5 text-[11.5px] text-slate-500">
+            <div className="flex items-center gap-1.5 border-t border-slate-100 bg-slate-50/70 px-4 py-2.5 sm:px-5 text-[11.5px] text-slate-500">
                 <Icon name="calendar" className="h-3.5 w-3.5 text-slate-400" />
                 <b className="font-semibold text-slate-700">{total}</b> agenda pada rentang ini
             </div>
