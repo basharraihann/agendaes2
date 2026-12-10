@@ -46,11 +46,16 @@ export function StatusBadge({ code, className, big }) {
     );
 }
 
-export function Field({ label, error, hint, children, optional }) {
+/** Tanda bintang merah untuk isian wajib. */
+export function Req() {
+    return <span className="ml-0.5 text-red-500" title="Wajib diisi" aria-label="wajib">*</span>;
+}
+
+export function Field({ label, error, hint, children, optional, required }) {
     return (
         <label className="block">
             <span className="mb-1.5 flex items-baseline justify-between text-sm font-semibold text-slate-700">
-                <span>{label}</span>
+                <span>{label}{required && <Req />}</span>
                 {optional && <span className="text-xs font-normal text-slate-400">opsional</span>}
             </span>
             {children}

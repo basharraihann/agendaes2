@@ -140,9 +140,13 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
                             <p className="mb-2 text-[13px] font-medium text-gray-700">Belum ada jam yang sesuai untuk semua peserta. Pilihan terdekat:</p>
                             <ul className="space-y-2">
                                 {result.best.map((b) => (
-                                    <li key={b.start} className="rounded-xl border border-gray-200 bg-white px-3 py-2">
-                                        <span className="block text-sm font-bold text-gray-900 tabular">{minToHm(b.start)} – {minToHm(b.end)}</span>
-                                        <span className="block text-[11px] text-gray-500">{b.avail.length} dari {b.avail.length + b.missing.length} bisa · tanpa {b.missing.join(', ')}</span>
+                                    <li key={b.start} className="rounded-xl border border-gray-200 bg-white px-3 py-2.5">
+                                        <div className="mb-2 flex items-center justify-between gap-2">
+                                            <span className="text-sm font-bold text-gray-900 tabular">{minToHm(b.start)} – {minToHm(b.end)}</span>
+                                            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-semibold text-slate-600 tabular">{b.avail.length}/{b.avail.length + b.missing.length} bisa</span>
+                                        </div>
+                                        <Who ok names={b.avail} unknown={result.unknown} />
+                                        <Who names={b.missing} />
                                     </li>
                                 ))}
                             </ul>
@@ -156,7 +160,7 @@ export default function FindSlot({ units, agendas, today, now, canSchedule = fal
                     {result?.unknown.length > 0 && !tooLate && (
                         <p className="mt-3 flex items-start gap-1.5 rounded-lg bg-accent-50 px-2.5 py-2 text-[11px] leading-snug text-accent-700">
                             <Icon name="info" className="mt-px h-3.5 w-3.5 shrink-0" />
-                            <span><b>{result.unknown.join(', ')}</b> belum mengisi agenda sehingga dianggap tersedia. Mohon dikonfirmasi terlebih dahulu.</span>
+                            <span><b>{result.unknown.join(', ')}</b> belum mengisi agenda sehingga dianggap bisa (bertanda <b>?</b>). Mohon dikonfirmasi terlebih dahulu.</span>
                         </p>
                     )}
                 </div>
@@ -173,6 +177,33 @@ function Group({ label, action, children }) {
                 {action}
             </div>
             {children}
+        </div>
+    );
+}
+
+/** Baris daftar peserta yang bisa (hijau) atau tidak bisa (merah). Yang belum mengisi agenda ditandai kuning. */
+function Who({ ok = false, names, unknown = [] }) {
+    if (!names.length) return null;
+    return (
+        <div className="mt-1.5 flex items-start gap-1.5">
+            <span className={cx('mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-white', ok ? 'bg-emerald-500' : 'bg-red-500')}>
+                <Icon name={ok ? 'check' : 'close'} className="h-2.5 w-2.5" strokeWidth={3.2} />
+            </span>
+            <div className="min-w-0 flex-1">
+                <span className={cx('mr-1 text-[11px] font-semibold', ok ? 'text-emerald-700' : 'text-red-600')}>{ok ? 'Bisa' : 'Tidak bisa'}</span>
+                <span className="inline-flex flex-wrap gap-1 align-middle">
+                    {names.map((n) => {
+                        const unsure = ok && unknown.includes(n);
+                        return (
+                            <span key={n} title={unsure ? 'Belum mengisi agenda, dianggap bisa' : undefined}
+                                className={cx('rounded-md px-1.5 py-px text-[11px] font-medium',
+                                    unsure ? 'bg-accent-50 text-accent-700 ring-1 ring-inset ring-accent-200' : ok ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-700')}>
+                                {n}{unsure && ' ?'}
+                            </span>
+                        );
+                    })}
+                </span>
+            </div>
         </div>
     );
 }

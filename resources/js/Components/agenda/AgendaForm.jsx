@@ -1,6 +1,6 @@
 import { router, useForm } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
-import { Button, Modal, cx } from '../ui';
+import { Button, Modal, Req, cx } from '../ui';
 import Icon from '../Icon';
 import { DatePicker, TimePicker, fmtPicked } from '../pickers';
 import { confirmDialog } from '../confirm';
@@ -24,7 +24,8 @@ function newEntry({ agenda, date, start_time, end_time } = {}) {
         key: ++keySeq,
         title: agenda?.status === 'cuti' ? '' : agenda?.title ?? '',
         location: agenda?.status === 'cuti' ? '' : agenda?.location ?? '',
-        status: agenda?.status ?? 'rapat_luar',
+        // Posisi pimpinan sengaja dikosongkan pada agenda baru agar TU wajib memilih.
+        status: agenda?.status ?? '',
         start_date: startDate,
         end_date: agenda?.end_date ?? startDate,
         start_time: agenda?.start_time ?? start_time ?? '',
@@ -187,7 +188,7 @@ function EntryFields({ entry: d, onChange, error, today, locations, titleSuggest
     return (
         <div className="space-y-5">
             {/* 1. Posisi pimpinan */}
-            <Section label="Posisi pimpinan" error={error('status')}>
+            <Section label={<>Posisi pimpinan<Req />{!d.status && <span className="ml-1 font-normal text-slate-400">— wajib dipilih</span>}</>} error={error('status')}>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {STATUS_ORDER.map((s) => {
                         const on = d.status === s;
@@ -211,13 +212,13 @@ function EntryFields({ entry: d, onChange, error, today, locations, titleSuggest
             {/* 2. Kegiatan & lokasi (tidak perlu untuk cuti) */}
             {!isCuti && (
                 <>
-                    <Section label="Kegiatan" error={error('title')}>
+                    <Section label={<>Kegiatan<Req /></>} error={error('title')}>
                         <input list={listId} autoFocus={autoFocus} placeholder="Contoh: Rapat koordinasi anggaran" className={inputCls}
                             value={d.title} onChange={(e) => onChange({ title: e.target.value })} />
                         <datalist id={listId}>{titleSuggestions.filter((t) => t !== 'Cuti').map((t) => <option key={t} value={t} />)}</datalist>
                     </Section>
 
-                    <Section label="Lokasi" error={error('location')}>
+                    <Section label={<>Lokasi<Req /></>} error={error('location')}>
                         <div className="relative">
                             <Icon name="pin" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                             <input placeholder="Ketik lokasi atau pilih dari daftar di bawah" value={d.location} onChange={(e) => onChange({ location: e.target.value })} className={cx(inputCls, 'pl-9')} />
@@ -240,7 +241,7 @@ function EntryFields({ entry: d, onChange, error, today, locations, titleSuggest
             {/* 3. Waktu */}
             <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
                 <div className="mb-2.5 flex items-center justify-between">
-                    <p className="text-[12.5px] font-semibold text-slate-700">Tanggal</p>
+                    <p className="text-[12.5px] font-semibold text-slate-700">Tanggal<Req /></p>
                     <Toggle on={d.multiDay} onClick={() => onChange((p) => ({ multiDay: !p.multiDay }))} label="Lebih dari 1 hari" />
                 </div>
                 <div className="mb-2.5 flex flex-wrap gap-1.5">

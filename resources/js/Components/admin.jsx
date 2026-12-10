@@ -1,4 +1,4 @@
-import { cx } from './ui';
+import { Req, cx } from './ui';
 import Icon from './Icon';
 
 /** Kepala halaman master data: ikon, judul, keterangan, aksi utama, dan deretan angka ringkas. */
@@ -92,11 +92,11 @@ export function FormSection({ title, icon, children }) {
     );
 }
 
-export function TextField({ label, error, hint, optional, icon, ...props }) {
+export function TextField({ label, error, hint, optional, required, icon, ...props }) {
     return (
         <label className="block">
             <span className="mb-1.5 flex items-baseline justify-between text-[12.5px] font-semibold text-slate-700">
-                <span>{label}</span>{optional && <span className="text-[11px] font-normal text-slate-400">opsional</span>}
+                <span>{label}{required && <Req />}</span>{optional && <span className="text-[11px] font-normal text-slate-400">opsional</span>}
             </span>
             <span className="relative block">
                 {icon && <Icon name={icon} className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />}

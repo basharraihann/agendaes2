@@ -1,5 +1,5 @@
 import { useForm } from '@inertiajs/react';
-import { Button, Modal, UnitIcon, cx } from '../ui';
+import { Button, Modal, Req, UnitIcon, cx } from '../ui';
 import Icon from '../Icon';
 import { TimePicker } from '../pickers';
 import { fmtDate, minToHm } from '../../lib/time';
@@ -48,7 +48,7 @@ export default function ScheduleMeeting({ open, onClose, date, window: win, dura
             )}>
             <form onSubmit={submit} className="space-y-5">
                 <div>
-                    <p className="mb-1.5 text-[12.5px] font-semibold text-slate-700">Peserta</p>
+                    <p className="mb-1.5 text-[12.5px] font-semibold text-slate-700">Peserta<Req /></p>
                     <div className="flex flex-wrap gap-1.5">
                         {units.map((u) => (
                             <span key={u.id} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white py-0.5 pl-0.5 pr-2.5 text-[12px] font-medium text-slate-700">
@@ -60,14 +60,14 @@ export default function ScheduleMeeting({ open, onClose, date, window: win, dura
                 </div>
 
                 <label className="block">
-                    <span className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">Nama rapat</span>
+                    <span className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">Nama rapat<Req /></span>
                     <input autoFocus value={d.title} onChange={(e) => form.setData('title', e.target.value)} placeholder="Contoh: Rapat pimpinan mingguan"
                         className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-[13.5px] outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100" />
                     {form.errors.title && <span className="mt-1.5 block text-[12.5px] text-red-600">{form.errors.title}</span>}
                 </label>
 
                 <div>
-                    <p className="mb-1.5 text-[12.5px] font-semibold text-slate-700">Tempat</p>
+                    <p className="mb-1.5 text-[12.5px] font-semibold text-slate-700">Tempat<Req /></p>
                     <div className="mb-2 inline-flex rounded-xl border border-slate-200 bg-white p-1">
                         {[['kantor', 'Di kantor', 'office'], ['rapat_luar', 'Di luar kantor', 'briefcase']].map(([k, l, ic]) => (
                             <button key={k} type="button" onClick={() => form.setData('status', k)}
@@ -85,7 +85,7 @@ export default function ScheduleMeeting({ open, onClose, date, window: win, dura
                 </div>
 
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
-                    <p className="mb-2 text-[12.5px] font-semibold text-slate-700">Jam <span className="font-normal text-slate-400">(WIB)</span></p>
+                    <p className="mb-2 text-[12.5px] font-semibold text-slate-700">Jam<Req /> <span className="font-normal text-slate-400">(WIB)</span></p>
                     <div className="grid grid-cols-2 gap-2">
                         <TimePicker label="Mulai" value={d.start_time} onChange={setStart} />
                         <TimePicker label="Selesai" value={d.end_time} onChange={(v) => form.setData('end_time', v)} />

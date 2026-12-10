@@ -133,11 +133,11 @@ function UnitForm({ unit, open, onClose }) {
             <form onSubmit={submit} className="space-y-6">
                 <FormSection title="Unit" icon="building">
                     <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_110px]">
-                        <TextField label="Nama singkat" placeholder="Biro …" value={d.name} error={form.errors.name} onChange={(e) => form.setData('name', e.target.value)} />
+                        <TextField label="Nama singkat" required placeholder="Biro …" value={d.name} error={form.errors.name} onChange={(e) => form.setData('name', e.target.value)} />
                         <TextField label="Urutan" type="number" optional value={d.sort_order} error={form.errors.sort_order} onChange={(e) => form.setData('sort_order', e.target.value)} />
                     </div>
                     <TextField label="Nama lengkap" optional placeholder="Biro Manajemen Kinerja, Data, dan Informasi" value={d.full_name ?? ''} error={form.errors.full_name} onChange={(e) => form.setData('full_name', e.target.value)} />
-                    <TextField label="Sebutan pimpinan" hint="Contoh: Karo, Inspektur" value={d.leader_title} error={form.errors.leader_title} onChange={(e) => form.setData('leader_title', e.target.value)} />
+                    <TextField label="Sebutan pimpinan" required hint="Contoh: Karo, Inspektur" value={d.leader_title} error={form.errors.leader_title} onChange={(e) => form.setData('leader_title', e.target.value)} />
                 </FormSection>
 
                 <FormSection title="Pejabat yang menjabat" icon="users">
@@ -145,7 +145,7 @@ function UnitForm({ unit, open, onClose }) {
                         <DicebearImg style="initials" seed={d.official_name || '?'} alt="" className="h-11 w-11 shrink-0 rounded-full ring-2 ring-white" />
                         <p className="text-[12.5px] text-slate-500">{d.official_name ? <><b className="font-semibold text-slate-800">{d.official_name}</b><br />{d.official_position || 'Jabatan belum diisi'}</> : 'Isi nama pejabat di bawah.'}</p>
                     </div>
-                    <TextField label="Nama pejabat" value={d.official_name} error={form.errors.official_name} onChange={(e) => form.setData('official_name', e.target.value)} />
+                    <TextField label="Nama pejabat" required value={d.official_name} error={form.errors.official_name} onChange={(e) => form.setData('official_name', e.target.value)} />
                     {nameChanged && (
                         <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[13px] text-amber-900">
                             <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-700" checked={d.replace_official} onChange={(e) => form.setData('replace_official', e.target.checked)} />

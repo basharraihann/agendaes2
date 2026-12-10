@@ -1,6 +1,6 @@
 import { router } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
-import { Button, Modal, cx } from './ui';
+import { Button, Modal, Req, cx } from './ui';
 import Icon from './Icon';
 import { AVATAR_STYLES, randomSeed, useDicebear } from '../lib/avatar';
 
@@ -103,7 +103,7 @@ export function ProfileModal({ user, open, onClose }) {
                 </div>
             )}>
             <label className="mb-5 block">
-                <span className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">Nama tampilan</span>
+                <span className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">Nama tampilan<Req /></span>
                 <input value={name} maxLength={100} onChange={(e) => { setName(e.target.value); setNameErr(null); }}
                     onKeyDown={(e) => e.key === 'Enter' && save()}
                     className={cx('w-full rounded-xl border bg-white px-3 py-2.5 text-[14px] text-slate-800 outline-none transition focus:ring-4',

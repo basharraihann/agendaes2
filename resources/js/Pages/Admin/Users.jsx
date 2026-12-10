@@ -1,7 +1,7 @@
 import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import { confirmDialog } from '../../Components/confirm';
-import { Modal, UnitIcon, cx } from '../../Components/ui';
+import { Modal, Req, UnitIcon, cx } from '../../Components/ui';
 import Icon from '../../Components/Icon';
 import { Avatar } from '../../Components/ProfilePhoto';
 import { AdminHeader, FormSection, ModalFooter, PrimaryButton, SearchInput, Switch, TextField } from '../../Components/admin';
@@ -189,8 +189,8 @@ function UserForm({ user, open, onClose, units, roles }) {
             <form onSubmit={submit} className="space-y-6">
                 <FormSection title="Identitas" icon="users">
                     <div className="grid gap-3 sm:grid-cols-2">
-                        <TextField label="Nama" placeholder="TU Biro …" value={d.name} error={form.errors.name} onChange={(e) => form.setData('name', e.target.value)} />
-                        <TextField label="Nama pengguna" icon="text" autoCapitalize="none" placeholder="tu-mkdi2" hint="Huruf kecil, angka, dan tanda minus, mis. tu-mkdi."
+                        <TextField label="Nama" required placeholder="TU Biro …" value={d.name} error={form.errors.name} onChange={(e) => form.setData('name', e.target.value)} />
+                        <TextField label="Nama pengguna" required icon="text" autoCapitalize="none" placeholder="tu-mkdi2" hint="Huruf kecil, angka, dan tanda minus, mis. tu-mkdi."
                             value={d.username} error={form.errors.username} onChange={(e) => form.setData('username', e.target.value.toLowerCase())} />
                     </div>
                 </FormSection>
@@ -220,7 +220,7 @@ function UserForm({ user, open, onClose, units, roles }) {
 
                     {d.role === 'tu' && (
                         <div>
-                            <p className="mb-1.5 text-[12.5px] font-semibold text-slate-700">Unit</p>
+                            <p className="mb-1.5 text-[12.5px] font-semibold text-slate-700">Unit<Req /></p>
                             <div className="grid gap-1.5 sm:grid-cols-3">
                                 {units.map((u) => {
                                     const on = String(d.unit_id) === String(u.id);
@@ -241,7 +241,7 @@ function UserForm({ user, open, onClose, units, roles }) {
                 <FormSection title="Keamanan" icon="settings">
                     <div>
                         <p className="mb-1.5 flex items-baseline justify-between text-[12.5px] font-semibold text-slate-700">
-                            <span>{user ? 'Kata sandi baru' : 'Kata sandi'}</span>
+                            <span>{user ? 'Kata sandi baru' : <>Kata sandi<Req /></>}</span>
                             <button type="button" onClick={() => { form.setData('password', randomPassword()); setShowPw(true); }} className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand-600 hover:underline">
                                 <Icon name="refresh" className="h-3.5 w-3.5" />Buat acak
                             </button>

@@ -1,6 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
-import { Button, cx } from '../../Components/ui';
+import { Button, Req, cx } from '../../Components/ui';
 import Icon from '../../Components/Icon';
 
 const inputCls = 'w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-[14px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100';
@@ -30,7 +30,7 @@ export default function Login() {
 
                         <form onSubmit={submit} className="mt-6 space-y-4">
                             <label className="block">
-                                <span className="mb-1.5 block text-[13px] font-semibold text-slate-700">Nama pengguna</span>
+                                <span className="mb-1.5 block text-[13px] font-semibold text-slate-700">Nama pengguna<Req /></span>
                                 <span className="relative block">
                                     <Icon name="users" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                                     <input className={inputCls} autoFocus autoCapitalize="none" autoComplete="username" placeholder="mis. tu-mkdi"
@@ -40,7 +40,7 @@ export default function Login() {
                             </label>
 
                             <label className="block">
-                                <span className="mb-1.5 block text-[13px] font-semibold text-slate-700">Kata sandi</span>
+                                <span className="mb-1.5 block text-[13px] font-semibold text-slate-700">Kata sandi<Req /></span>
                                 <span className="relative block">
                                     <Icon name="shield" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                                     <input type={show ? 'text' : 'password'} className={cx(inputCls, 'pr-11')} autoComplete="current-password" placeholder="Kata sandi"

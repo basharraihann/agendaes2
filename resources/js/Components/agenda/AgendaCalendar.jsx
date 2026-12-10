@@ -141,7 +141,7 @@ export default function AgendaCalendar({ units, agendas, visibleUnits, showUnit,
                         return (
                             <div className="ev-card">
                                 <div className="ev-ttl">{showUnit && <b>{shortUnit(unit?.name)} · </b>}{label}</div>
-                                <div className="ev-jam">{arg.event.allDay ? (isOfficeDay(agenda) || agenda.status === 'cuti' ? 'Seharian' : agenda.location) : `${arg.timeText}${t !== 'dayGridMonth' ? ` · ${agenda.location}` : ''}`}</div>
+                                <div className="ev-jam">{arg.event.allDay ? (isOfficeDay(agenda) || agenda.status === 'kantor' || agenda.status === 'cuti' ? 'Seharian' : agenda.location) : `${arg.timeText}${t !== 'dayGridMonth' ? ` · ${agenda.location}` : ''}`}</div>
                             </div>
                         );
                     }}

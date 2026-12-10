@@ -23,7 +23,7 @@ export function sayStatus(st) {
     }
 }
 
-export const isOfficeDay = (a) => a.status === 'kantor' && a.title === 'Di kantor' && !a.start_time;
+export const isOfficeDay = (a) => a.status === 'kantor' && (a.title ?? '').trim().toLowerCase() === 'di kantor' && !a.start_time;
 
 export const isOut = (status) => status === 'rapat_luar' || status === 'dinas_luar' || status === 'cuti';
 
