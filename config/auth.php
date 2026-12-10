@@ -41,6 +41,8 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            // Cookie "Ingat saya" berlaku 7 hari (bawaan Laravel ±400 hari).
+            'remember' => (int) env('AUTH_REMEMBER_MINUTES', 10080),
         ],
     ],
 

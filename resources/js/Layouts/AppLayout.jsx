@@ -150,11 +150,6 @@ export default function AppLayout({ children }) {
                     <button onClick={() => setOpen(true)} className="-ml-1 rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Buka menu"><Icon name="menu" /></button>
                     <Link href="/dashboard" className="flex min-w-0 items-center gap-3">
                         <img src="/images/logo-kemenko.webp" alt="Kementerian Koordinator Bidang Pangan Republik Indonesia" className="h-8 w-auto shrink-0 sm:h-9" />
-                        <span className="hidden h-7 w-px bg-slate-200 md:block" />
-                        <span className="hidden leading-tight md:block">
-                            <span className="block text-sm font-bold text-slate-900">Agenda Pimpinan</span>
-                            <span className="block text-[11px] text-slate-500">Karo & Inspektur</span>
-                        </span>
                     </Link>
                     <span className="flex-1" />
                     <InstallButton compact />

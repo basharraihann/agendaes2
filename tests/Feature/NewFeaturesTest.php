@@ -160,4 +160,16 @@ class NewFeaturesTest extends TestCase
             ->assertInertia(fn ($p) => $p->component('Admin/Users')
                 ->has('users', 2)->has('users.0.avatar_style')->has('users.0.avatar_seed')->has('users.0.photo')->has('roles.sesmenko'));
     }
+
+    public function test_login_lasts_a_week(): void
+    {
+        User::create(['name' => 'Admin', 'username' => 'admin', 'password' => 'rahasia123', 'role' => 'admin']);
+        $res = $this->post('/login', ['username' => 'admin', 'password' => 'rahasia123', 'remember' => true]);
+
+        $this->assertSame(10080, config('session.lifetime'));
+        $cookie = collect($res->headers->getCookies())->first(fn ($c) => str_starts_with($c->getName(), 'remember_web_'));
+        $this->assertNotNull($cookie);
+        $days = ($cookie->getExpiresTime() - time()) / 86400;
+        $this->assertEqualsWithDelta(7, $days, 0.1);
+    }
 }
