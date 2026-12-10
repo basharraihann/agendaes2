@@ -31,7 +31,7 @@
     --color-canvas: #f7f8f9;
 }
 
-html, body { background: var(--color-canvas); color: #0f172a; -webkit-tap-highlight-color: transparent; }
+html, body { background: var(--color-canvas); color: #0f172a; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @layer base {
     input, select, textarea, button { font: inherit; }
 }

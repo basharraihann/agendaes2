@@ -173,7 +173,7 @@ function HeroShots() {
     }, []);
     return (
         <div ref={box} className="pointer-events-none mt-3 flex justify-center pl-1.5" aria-hidden="true" style={{ height: PREVIEW_H_SM * scale }}>
-            <div style={{ zoom: scale }}><AppPreview small /></div>
+            <Scaled scale={scale} w={PREVIEW_W} h={PREVIEW_H_SM}><AppPreview small /></Scaled>
         </div>
     );
 }
@@ -218,9 +218,21 @@ function FitPreview() {
     return (
         <div ref={box} className="relative min-h-[220px] flex-1">
             <div className="absolute inset-0 flex items-center justify-center py-5">
-                <div style={{ zoom: scale }}>
-                    <AppPreview />
-                </div>
+                <Scaled scale={scale} w={PREVIEW_W} h={PREVIEW_H}><AppPreview /></Scaled>
+            </div>
+        </div>
+    );
+}
+
+/**
+ * Memperkecil isi secara utuh dengan transform (bukan CSS zoom):
+ * Safari iPhone tidak ikut mengecilkan teks bila memakai zoom, sehingga tulisan jadi besar dan bertabrakan.
+ */
+function Scaled({ scale, w, h, children }) {
+    return (
+        <div className="relative shrink-0" style={{ width: w * scale, height: h * scale }}>
+            <div className="absolute left-0 top-0 origin-top-left [-webkit-text-size-adjust:100%] [text-size-adjust:100%]" style={{ width: w, height: h, transform: `scale(${scale})` }}>
+                {children}
             </div>
         </div>
     );
