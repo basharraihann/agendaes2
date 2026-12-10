@@ -46,9 +46,22 @@ Nama pejabat dari seeder masih sementara — isi nama asli di menu Admin › Uni
    Pengingat dikirim Senin–Jumat pukul 07.00 WIB ke TU yang agenda pimpinannya hari itu belum diisi.
    Uji tanpa mengirim: `php artisan agenda:ingatkan --dry`.
 
-### Update berikutnya
-Build di laptop → unggah file yang berubah (biasanya `app/`, `resources/`, `routes/`, `public/build/`) →
-`php artisan migrate --force` bila ada migrasi baru → `php artisan optimize:clear && php artisan config:cache`.
+### Update berikutnya (lewat git)
+`public/build/` ikut masuk git karena server tidak punya Node. **Selalu `npm run build` sebelum commit**,
+kalau tidak, server tetap menjalankan tampilan lama.
+
+Di laptop:
+```
+npm run build
+git add -A && git commit -m "…" && git push
+```
+Di server (SSH):
+```
+git pull
+php artisan migrate --force          # bila ada migrasi baru
+php artisan optimize:clear && php artisan config:cache
+```
+Jangan pernah ada file `public/hot` di server (file itu hanya muncul saat `npm run dev` dan tidak ikut git).
 
 ## Fitur tambahan
 

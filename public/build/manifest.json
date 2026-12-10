@@ -1,0 +1,113 @@
+{
+  "node_modules/@dicebear/styles/dist/adventurer.min.json": {
+    "file": "assets/adventurer.min-C30KEsnK.js",
+    "name": "adventurer.min",
+    "src": "node_modules/@dicebear/styles/dist/adventurer.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/avataaars.min.json": {
+    "file": "assets/avataaars.min-B5Q1JlzK.js",
+    "name": "avataaars.min",
+    "src": "node_modules/@dicebear/styles/dist/avataaars.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/big-smile.min.json": {
+    "file": "assets/big-smile.min-DhknYMap.js",
+    "name": "big-smile.min",
+    "src": "node_modules/@dicebear/styles/dist/big-smile.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/bottts.min.json": {
+    "file": "assets/bottts.min-Bjyj8BbX.js",
+    "name": "bottts.min",
+    "src": "node_modules/@dicebear/styles/dist/bottts.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/cats.min.json": {
+    "file": "assets/cats.min-BQp5tDgH.js",
+    "name": "cats.min",
+    "src": "node_modules/@dicebear/styles/dist/cats.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/fun-emoji.min.json": {
+    "file": "assets/fun-emoji.min-DtNU4Dr6.js",
+    "name": "fun-emoji.min",
+    "src": "node_modules/@dicebear/styles/dist/fun-emoji.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/initials.min.json": {
+    "file": "assets/initials.min-BX7D1L0c.js",
+    "name": "initials.min",
+    "src": "node_modules/@dicebear/styles/dist/initials.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/lorelei.min.json": {
+    "file": "assets/lorelei.min-B9Vb2kWJ.js",
+    "name": "lorelei.min",
+    "src": "node_modules/@dicebear/styles/dist/lorelei.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/micah.min.json": {
+    "file": "assets/micah.min-B2kHLzMf.js",
+    "name": "micah.min",
+    "src": "node_modules/@dicebear/styles/dist/micah.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/notionists.min.json": {
+    "file": "assets/notionists.min-u3mGRw6E.js",
+    "name": "notionists.min",
+    "src": "node_modules/@dicebear/styles/dist/notionists.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/open-peeps.min.json": {
+    "file": "assets/open-peeps.min-BIiV8sAH.js",
+    "name": "open-peeps.min",
+    "src": "node_modules/@dicebear/styles/dist/open-peeps.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/personas.min.json": {
+    "file": "assets/personas.min-r_N435Am.js",
+    "name": "personas.min",
+    "src": "node_modules/@dicebear/styles/dist/personas.min.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/@dicebear/styles/dist/pixel-art.min.json": {
+    "file": "assets/pixel-art.min-xORXxVdI.js",
+    "name": "pixel-art.min",
+    "src": "node_modules/@dicebear/styles/dist/pixel-art.min.json",
+    "isDynamicEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-N1ukE0mQ.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.jsx": {
+    "file": "assets/app-CAwkJGwx.js",
+    "name": "app",
+    "src": "resources/js/app.jsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/@dicebear/styles/dist/initials.min.json",
+      "node_modules/@dicebear/styles/dist/cats.min.json",
+      "node_modules/@dicebear/styles/dist/notionists.min.json",
+      "node_modules/@dicebear/styles/dist/avataaars.min.json",
+      "node_modules/@dicebear/styles/dist/adventurer.min.json",
+      "node_modules/@dicebear/styles/dist/lorelei.min.json",
+      "node_modules/@dicebear/styles/dist/micah.min.json",
+      "node_modules/@dicebear/styles/dist/personas.min.json",
+      "node_modules/@dicebear/styles/dist/big-smile.min.json",
+      "node_modules/@dicebear/styles/dist/open-peeps.min.json",
+      "node_modules/@dicebear/styles/dist/fun-emoji.min.json",
+      "node_modules/@dicebear/styles/dist/bottts.min.json",
+      "node_modules/@dicebear/styles/dist/pixel-art.min.json"
+    ],
+    "css": [
+      "assets/app-N1ukE0mQ.css"
+    ]
+  }
+}
