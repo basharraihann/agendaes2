@@ -190,7 +190,7 @@ function UserForm({ user, open, onClose, units, roles }) {
                 <FormSection title="Identitas" icon="users">
                     <div className="grid gap-3 sm:grid-cols-2">
                         <TextField label="Nama" placeholder="TU Biro …" value={d.name} error={form.errors.name} onChange={(e) => form.setData('name', e.target.value)} />
-                        <TextField label="Nama pengguna" icon="text" autoCapitalize="none" placeholder="tu.mkdi2" hint="Huruf kecil, angka, titik, atau garis bawah."
+                        <TextField label="Nama pengguna" icon="text" autoCapitalize="none" placeholder="tu-mkdi2" hint="Huruf kecil, angka, dan tanda minus, mis. tu-mkdi."
                             value={d.username} error={form.errors.username} onChange={(e) => form.setData('username', e.target.value.toLowerCase())} />
                     </div>
                 </FormSection>

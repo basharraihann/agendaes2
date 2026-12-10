@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button, Modal, cx } from './ui';
 import Icon from './Icon';
 import { AVATAR_STYLES, randomSeed, useDicebear } from '../lib/avatar';
@@ -36,6 +36,10 @@ export function ProfileModal({ user, open, onClose }) {
     const [preview, setPreview] = useState(null);
     const [error, setError] = useState(null);
     const [busy, setBusy] = useState(false);
+    const [name, setName] = useState(user?.name ?? '');
+    const [nameErr, setNameErr] = useState(null);
+    // Isi ulang nama tiap kali modal dibuka (nama bisa sudah berubah).
+    useEffect(() => { if (open) { setName(user?.name ?? ''); setNameErr(null); } }, [open, user?.name]);
 
     const reset = () => {
         if (preview) URL.revokeObjectURL(preview);
@@ -56,7 +60,9 @@ export function ProfileModal({ user, open, onClose }) {
 
     const opts = { preserveScroll: true, preserveState: true, onSuccess: close, onFinish: () => setBusy(false) };
     const pending = tab === 'upload' ? !!file : !!style;
-    const save = () => {
+    const nameChanged = name.trim() !== (user?.name ?? '');
+    const canSave = pending || nameChanged;
+    const saveAvatar = () => {
         if (!pending) return;
         setBusy(true);
         if (tab === 'upload') {
@@ -65,13 +71,25 @@ export function ProfileModal({ user, open, onClose }) {
             router.post('/profil/avatar', { style, seed }, { ...opts, onError: () => setError('Avatar gagal disimpan.') });
         }
     };
+    const save = () => {
+        if (!canSave || busy) return;
+        if (!nameChanged) return saveAvatar();
+        if (!name.trim()) { setNameErr('Nama wajib diisi.'); return; }
+        setBusy(true);
+        router.put('/profil/nama', { name: name.trim() }, {
+            preserveScroll: true, preserveState: true,
+            onError: (e) => { setNameErr(e.name ?? 'Nama gagal disimpan.'); setBusy(false); },
+            onSuccess: () => (pending ? saveAvatar() : close()),
+            onFinish: () => { if (!pending) setBusy(false); },
+        });
+    };
     const remove = () => { setBusy(true); router.delete('/profil/foto', opts); };
 
     const activeStyle = style ?? (!user?.has_photo ? user?.avatar_style : null);
     const previewCls = 'h-24 w-24 rounded-full bg-brand-50 object-cover ring-4 ring-brand-50';
 
     return (
-        <Modal open={open} onClose={close} title="Foto profil" subtitle={user?.name} wide
+        <Modal open={open} onClose={close} title="Profil saya" subtitle={user?.username ? `@${user.username}` : user?.name} wide
             icon={<span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Icon name="users" className="h-[18px] w-[18px]" /></span>}
             footer={(
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -80,10 +98,21 @@ export function ProfileModal({ user, open, onClose }) {
                         : <span />}
                     <div className="flex gap-2">
                         <Button variant="secondary" size="sm" onClick={close} disabled={busy}>Batal</Button>
-                        <Button size="sm" onClick={save} disabled={!pending || busy}>{busy ? 'Menyimpan…' : 'Simpan'}</Button>
+                        <Button size="sm" onClick={save} disabled={!canSave || busy}>{busy ? 'Menyimpan…' : 'Simpan'}</Button>
                     </div>
                 </div>
             )}>
+            <label className="mb-5 block">
+                <span className="mb-1.5 block text-[12.5px] font-semibold text-slate-700">Nama tampilan</span>
+                <input value={name} maxLength={100} onChange={(e) => { setName(e.target.value); setNameErr(null); }}
+                    onKeyDown={(e) => e.key === 'Enter' && save()}
+                    className={cx('w-full rounded-xl border bg-white px-3 py-2.5 text-[14px] text-slate-800 outline-none transition focus:ring-4',
+                        nameErr ? 'border-red-300 focus:ring-red-100' : 'border-slate-200 focus:border-brand-500 focus:ring-brand-100')} />
+                {nameErr
+                    ? <span className="mt-1 block text-[12px] text-red-600">{nameErr}</span>
+                    : <span className="mt-1 block text-[11.5px] text-slate-500">Tampil di sapaan dashboard dan riwayat perubahan. Nama pengguna untuk masuk tidak berubah.</span>}
+            </label>
+            <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.12em] text-slate-400">Foto profil<span className="h-px flex-1 bg-slate-100" /></p>
             <div className="flex flex-col items-center gap-4">
                 {tab === 'upload' && preview
                     ? <img src={preview} alt="Pratinjau foto profil" className={previewCls} />

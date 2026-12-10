@@ -33,7 +33,7 @@ export default function Login() {
                                 <span className="mb-1.5 block text-[13px] font-semibold text-slate-700">Nama pengguna</span>
                                 <span className="relative block">
                                     <Icon name="users" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                                    <input className={inputCls} autoFocus autoCapitalize="none" autoComplete="username" placeholder="mis. tu.mkdi"
+                                    <input className={inputCls} autoFocus autoCapitalize="none" autoComplete="username" placeholder="mis. tu-mkdi"
                                         value={form.data.username} onChange={(e) => form.setData('username', e.target.value.toLowerCase())} />
                                 </span>
                                 {form.errors.username && <span className="mt-1.5 block text-[12.5px] text-red-600">{form.errors.username}</span>}

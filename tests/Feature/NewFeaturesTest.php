@@ -25,7 +25,7 @@ class NewFeaturesTest extends TestCase
 
     private function tu(Unit $unit): User
     {
-        return User::create(['name' => "TU {$unit->name}", 'username' => 'tu.'.strtolower(str_replace(' ', '', $unit->name)), 'password' => 'rahasia123', 'role' => 'tu', 'unit_id' => $unit->id]);
+        return User::create(['name' => "TU {$unit->name}", 'username' => 'tu-'.strtolower(str_replace(' ', '', $unit->name)), 'password' => 'rahasia123', 'role' => 'tu', 'unit_id' => $unit->id]);
     }
 
     private function agendaRow(array $over = []): array
@@ -66,7 +66,7 @@ class NewFeaturesTest extends TestCase
     {
         [, $o1] = $this->unitWithOfficial('Biro MKDI');
         [, $o2] = $this->unitWithOfficial('Biro HKS');
-        $ses = User::create(['name' => 'TU Sesmenko', 'username' => 'tu.sesmenko', 'password' => 'rahasia123', 'role' => 'sesmenko']);
+        $ses = User::create(['name' => 'TU Sesmenko', 'username' => 'tu-sesmenko', 'password' => 'rahasia123', 'role' => 'sesmenko']);
 
         $this->actingAs($ses)->post('/rapat', [
             'official_ids' => [$o1->id, $o2->id], 'date' => '2026-12-14', 'start_time' => '10:00', 'end_time' => '11:00',
@@ -86,7 +86,7 @@ class NewFeaturesTest extends TestCase
     {
         [$unit, $o1] = $this->unitWithOfficial('Biro MKDI');
         Agenda::create(['unit_id' => $unit->id, 'official_id' => $o1->id] + $this->agendaRow(['start_time' => '09:30', 'end_time' => '11:00']));
-        $ses = User::create(['name' => 'TU Sesmenko', 'username' => 'tu.sesmenko', 'password' => 'rahasia123', 'role' => 'sesmenko']);
+        $ses = User::create(['name' => 'TU Sesmenko', 'username' => 'tu-sesmenko', 'password' => 'rahasia123', 'role' => 'sesmenko']);
 
         $this->actingAs($ses)->post('/rapat', [
             'official_ids' => [$o1->id], 'date' => '2026-12-14', 'start_time' => '10:00', 'end_time' => '11:00',
@@ -171,5 +171,43 @@ class NewFeaturesTest extends TestCase
         $this->assertNotNull($cookie);
         $days = ($cookie->getExpiresTime() - time()) / 86400;
         $this->assertEqualsWithDelta(7, $days, 0.1);
+    }
+
+    public function test_user_can_change_own_display_name_only(): void
+    {
+        [$unit] = $this->unitWithOfficial('MKDI');
+        $tu = $this->tu($unit);
+
+        $this->actingAs($tu)->put('/profil/nama', ['name' => '  Rina TU MKDI  '])->assertSessionHasNoErrors();
+        $tu->refresh();
+        $this->assertSame('Rina TU MKDI', $tu->name);
+        $this->assertSame('tu-mkdi', $tu->username);
+        $this->assertSame('tu', $tu->role);
+
+        $this->actingAs($tu)->put('/profil/nama', ['name' => ''])->assertSessionHasErrors('name');
+        $this->actingAs($tu)->put('/profil/nama', ['name' => 'X', 'role' => 'admin'])->assertSessionHasErrors('name');
+        $this->assertSame('tu', $tu->fresh()->role);
+    }
+
+    public function test_old_dotted_tu_usernames_are_renamed_to_dashes(): void
+    {
+        User::create(['name' => 'A', 'username' => 'tu.kbmn', 'password' => 'rahasia123', 'role' => 'tu']);
+        User::create(['name' => 'B', 'username' => 'tu.hks', 'password' => 'rahasia123', 'role' => 'tu']);
+        User::create(['name' => 'C', 'username' => 'tu-hks', 'password' => 'rahasia123', 'role' => 'tu']); // sudah ada → dilewati
+        User::create(['name' => 'D', 'username' => 'admin', 'password' => 'rahasia123', 'role' => 'admin']);
+
+        (require database_path('migrations/2026_12_10_000005_rename_tu_usernames_to_dash.php'))->up();
+
+        $this->assertEqualsCanonicalizing(['tu-kbmn', 'tu.hks', 'tu-hks', 'admin'], User::pluck('username')->all());
+    }
+
+    public function test_seeder_uses_dashed_usernames_and_default_password(): void
+    {
+        $this->seed();
+        $this->assertTrue(User::where('username', 'tu-mkdi')->exists());
+        $this->assertTrue(User::where('username', 'tu-sesmenko')->exists());
+        $this->assertFalse(User::where('username', 'like', 'tu.%')->exists());
+        $this->post('/login', ['username' => 'tu-mkdi', 'password' => 'pangan2026'])->assertSessionHasNoErrors();
+        $this->assertAuthenticated();
     }
 }

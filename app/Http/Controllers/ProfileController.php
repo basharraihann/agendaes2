@@ -16,6 +16,22 @@ class ProfileController extends Controller
 {
     public const DIR = 'uploads/avatars';
 
+    /** Ganti nama tampilan sendiri (nama pengguna untuk masuk tidak berubah). */
+    public function updateName(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:100'],
+        ], [
+            'name.required' => 'Nama wajib diisi.',
+            'name.min' => 'Nama minimal 2 karakter.',
+            'name.max' => 'Nama maksimal 100 karakter.',
+        ]);
+
+        $request->user()->forceFill(['name' => trim($data['name'])])->save();
+
+        return back()->with('success', 'Nama diperbarui.');
+    }
+
     public function updateAvatar(Request $request): RedirectResponse
     {
         $request->validate([

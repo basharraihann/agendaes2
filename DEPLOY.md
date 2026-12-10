@@ -15,8 +15,8 @@ npm run build               # atau `npm run dev` saat mengubah tampilan
 php artisan serve
 ```
 
-Akun awal dari seeder: `admin`, `ses` (viewer), `tu.sesmenko` (jadwalkan rapat lintas unit), `tu.mkdi`, `tu.hks`, `tu.sdmo`, `tu.uhm`, `tu.kbmn`, `tu.inspektorat`.
-Kata sandi awal = `SEED_PASSWORD` di `.env` (bawaan `ganti-segera`). **Ganti semua dari menu Admin › Akun sebelum dipakai.**
+Akun awal dari seeder: `admin`, `ses` (viewer), `tu-sesmenko` (jadwalkan rapat lintas unit), `tu-mkdi`, `tu-hks`, `tu-sdmo`, `tu-uhm`, `tu-kbmn`, `tu-inspektorat`.
+Kata sandi awal = `SEED_PASSWORD` di `.env` (bawaan `pangan2026`). **Ganti semua dari menu Admin › Akun sebelum dipakai.**
 Nama pejabat dari seeder masih sementara — isi nama asli di menu Admin › Unit & Pejabat.
 
 ## Deploy ke Hostinger (hPanel)

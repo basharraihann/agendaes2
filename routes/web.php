@@ -24,6 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 
     // Foto profil (semua peran)
+    Route::put('/profil/nama', [ProfileController::class, 'updateName'])->name('profile.name');
     Route::post('/profil/foto', [ProfileController::class, 'updateAvatar'])->name('profile.avatar');
     Route::post('/profil/avatar', [ProfileController::class, 'chooseDicebear'])->name('profile.dicebear');
     Route::delete('/profil/foto', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');

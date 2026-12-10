@@ -12,12 +12,12 @@ class DatabaseSeeder extends Seeder
      * Data awal: 6 unit, pejabat (nama sementara, ganti lewat menu Admin),
      * akun admin, akun Pak Ses (viewer), dan satu akun TU per unit.
      *
-     * Kata sandi awal diambil dari SEED_PASSWORD di .env (bawaan: "ganti-segera").
+     * Kata sandi awal diambil dari SEED_PASSWORD di .env (bawaan: "pangan2026").
      * WAJIB diganti dari menu Admin > Akun setelah pertama login.
      */
     public function run(): void
     {
-        $password = env('SEED_PASSWORD', 'ganti-segera');
+        $password = env('SEED_PASSWORD', 'pangan2026');
 
         $units = [
             ['Inspektorat', 'Inspektur', 'inspektorat', 'Inspektorat'],
@@ -42,7 +42,7 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
 
-            User::firstOrCreate(['username' => "tu.{$slug}"], [
+            User::firstOrCreate(['username' => "tu-{$slug}"], [
                 'name' => "TU {$name}",
                 'password' => $password,
                 'role' => 'tu',
@@ -56,7 +56,7 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
         ]);
 
-        User::firstOrCreate(['username' => 'tu.sesmenko'], [
+        User::firstOrCreate(['username' => 'tu-sesmenko'], [
             'name' => 'TU Sesmenko',
             'password' => $password,
             'role' => 'sesmenko',
