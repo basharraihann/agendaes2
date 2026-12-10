@@ -17,6 +17,8 @@ php artisan serve
 
 Akun awal dari seeder: `admin`, `ses` (viewer), `tu-sesmenko` (jadwalkan rapat lintas unit), `tu-mkdi`, `tu-hks`, `tu-sdmo`, `tu-uhm`, `tu-kbmn`, `tu-inspektorat`.
 Kata sandi awal = `SEED_PASSWORD` di `.env` (bawaan `pangan2026`). **Ganti semua dari menu Admin › Akun sebelum dipakai.**
+
+Seeder tidak mengubah akun yang sudah ada. Untuk mereset kata sandi akun lama ke kata sandi awal: `php artisan akun:sandi-awal --semua` (semua kecuali admin) atau `php artisan akun:sandi-awal tu-mkdi tu-hks` (akun tertentu).
 Nama pejabat dari seeder masih sementara — isi nama asli di menu Admin › Unit & Pejabat.
 
 ## Deploy ke Hostinger (hPanel)

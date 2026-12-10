@@ -50,3 +50,50 @@ Artisan::command('agenda:vapid', function () {
     $this->line('VAPID_PUBLIC_KEY='.$k['publicKey']);
     $this->line('VAPID_PRIVATE_KEY='.$k['privateKey']);
 })->purpose('Buat pasangan kunci VAPID untuk push notification');
+
+/*
+ * Reset kata sandi akun ke kata sandi awal (bawaan: SEED_PASSWORD atau "pangan2026").
+ * Seeder memakai firstOrCreate, jadi akun lama tidak ikut berubah; pakai perintah ini.
+ *   php artisan akun:sandi-awal tu-mkdi tu-hks   (akun tertentu)
+ *   php artisan akun:sandi-awal --semua          (semua akun kecuali admin)
+ */
+Artisan::command('akun:sandi-awal {username?* : Username yang direset} {--semua : Semua akun kecuali admin} {--termasuk-admin : Ikut reset akun admin} {--force : Tanpa konfirmasi}', function () {
+    $password = env('SEED_PASSWORD', 'pangan2026');
+    $names = $this->argument('username');
+
+    if (! $names && ! $this->option('semua')) {
+        $this->error('Sebutkan username, atau pakai --semua.');
+
+        return 1;
+    }
+
+    $query = User::query();
+    if ($names) {
+        $query->whereIn('username', $names);
+    } elseif (! $this->option('termasuk-admin')) {
+        $query->where('role', '!=', 'admin');
+    }
+    $users = $query->orderBy('username')->get();
+
+    if ($names && ($missing = array_diff($names, $users->pluck('username')->all()))) {
+        $this->warn('Tidak ditemukan: '.implode(', ', $missing));
+    }
+    if ($users->isEmpty()) {
+        $this->error('Tidak ada akun yang direset.');
+
+        return 1;
+    }
+
+    $this->line('Akun: '.$users->pluck('username')->implode(', '));
+    if (! $this->option('force') && ! $this->confirm("Reset kata sandi {$users->count()} akun di atas?", false)) {
+        $this->line('Dibatalkan.');
+
+        return 1;
+    }
+
+    foreach ($users as $user) {
+        $user->forceFill(['password' => $password, 'remember_token' => null])->save();
+    }
+
+    $this->info("Selesai. {$users->count()} akun memakai kata sandi awal.");
+})->purpose('Reset kata sandi akun ke kata sandi awal');

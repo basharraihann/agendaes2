@@ -210,4 +210,21 @@ class NewFeaturesTest extends TestCase
         $this->post('/login', ['username' => 'tu-mkdi', 'password' => 'pangan2026'])->assertSessionHasNoErrors();
         $this->assertAuthenticated();
     }
+
+    public function test_reset_password_command_sets_default_password(): void
+    {
+        User::create(['name' => 'A', 'username' => 'tu-mkdi', 'password' => 'ganti-segera', 'role' => 'tu']);
+        User::create(['name' => 'B', 'username' => 'tu-hks', 'password' => 'ganti-segera', 'role' => 'tu']);
+        User::create(['name' => 'C', 'username' => 'admin', 'password' => 'rahasia-admin', 'role' => 'admin']);
+
+        $this->artisan('akun:sandi-awal')->assertExitCode(1);
+        $this->artisan('akun:sandi-awal', ['--semua' => true, '--force' => true])->assertExitCode(0);
+
+        $this->assertTrue(\Hash::check('pangan2026', User::where('username', 'tu-mkdi')->first()->password));
+        $this->assertTrue(\Hash::check('pangan2026', User::where('username', 'tu-hks')->first()->password));
+        $this->assertTrue(\Hash::check('rahasia-admin', User::where('username', 'admin')->first()->password));
+
+        $this->post('/login', ['username' => 'tu-mkdi', 'password' => 'pangan2026'])->assertSessionHasNoErrors();
+        $this->assertAuthenticated();
+    }
 }
