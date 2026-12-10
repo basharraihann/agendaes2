@@ -46,7 +46,8 @@ export default function Tv({ units, agendas, generatedAt }) {
         const wake = () => { setIdle(false); clearTimeout(t); t = setTimeout(() => setIdle(true), 3000); };
         wake();
         window.addEventListener('mousemove', wake);
-        return () => { window.removeEventListener('mousemove', wake); clearTimeout(t); };
+        window.addEventListener('touchstart', wake, { passive: true });
+        return () => { window.removeEventListener('mousemove', wake); window.removeEventListener('touchstart', wake); clearTimeout(t); };
     }, []);
 
     const [full, setFull] = useState(false);
@@ -66,67 +67,67 @@ export default function Tv({ units, agendas, generatedAt }) {
     const [key] = SCREENS[screen];
 
     return (
-        <div className={cx('relative flex h-screen flex-col overflow-hidden bg-canvas text-slate-900', idle && 'cursor-none')}>
+        <div className={cx('tv relative flex min-h-screen flex-col bg-canvas text-slate-900 lg:h-screen lg:overflow-hidden', idle && 'cursor-none')}>
             <Head title="Mode layar TV" />
 
             {/* Kepala: putih bersih, garis biru di atas */}
             <header className="relative border-b border-slate-200/80 bg-white">
-                <span className="absolute inset-x-0 top-0 h-[0.6vh] bg-brand-gradient" />
-                <div className="flex items-center gap-[2vw] px-[3vw] pb-[2vh] pt-[2.6vh]">
-                    <img src="/images/logo-kemenko.webp" alt="Kementerian Koordinator Bidang Pangan Republik Indonesia" className="h-[6.5vh] w-auto shrink-0" />
-                    <span className="h-[6vh] w-px bg-slate-200" />
-                    <div className="min-w-0 flex-1">
-                        <h1 className="text-[3.4vh] font-bold leading-tight text-slate-900">Agenda Kepala Biro & Inspektur</h1>
-                        <p className="mt-[0.4vh] text-[1.9vh] text-slate-500">
-                            <b className="font-semibold text-brand-700">{inOffice} dari {rows.length}</b> pimpinan berada di kantor
+                <span className="absolute inset-x-0 top-0 h-[calc(var(--tvh)*0.6)] bg-brand-gradient" />
+                <div className="flex flex-wrap items-center gap-x-[calc(var(--tvw)*2)] gap-y-2 px-[calc(var(--tvw)*3)] pb-[calc(var(--tvh)*2)] pt-[calc(var(--tvh)*2.6)]">
+                    <img src="/images/logo-kemenko.webp" alt="Kementerian Koordinator Bidang Pangan Republik Indonesia" className="h-[calc(var(--tvh)*6.5)] w-auto shrink-0" />
+                    <span className="hidden h-[calc(var(--tvh)*6)] w-px bg-slate-200 lg:block" />
+                    <div className="order-last min-w-0 basis-full lg:order-none lg:basis-0 lg:flex-1">
+                        <h1 className="text-[calc(var(--tvh)*3.4)] font-bold leading-tight text-slate-900">Agenda Kepala Biro & Inspektur</h1>
+                        <p className="mt-[calc(var(--tvh)*0.4)] text-[calc(var(--tvh)*1.9)] text-slate-500">
+                            <b className="font-semibold text-brand-700">{inOffice} dari {rows.length}</b> Eselon 2 berada di kantor
                         </p>
                     </div>
-                    <div className="text-right">
-                        <p className="text-[7vh] font-bold leading-none text-brand-800 tabular">
-                            {minToHm(now.minutes)}<span className="text-[3.4vh] text-brand-400">:{String(clock.getSeconds()).padStart(2, '0')}</span>
-                            <span className="ml-[0.8vw] text-[2.2vh] font-semibold text-slate-400">WIB</span>
+                    <div className="ml-auto text-right">
+                        <p className="text-[calc(var(--tvh)*7)] font-bold leading-none text-brand-800 tabular">
+                            {minToHm(now.minutes)}<span className="text-[calc(var(--tvh)*3.4)] text-brand-400">:{String(clock.getSeconds()).padStart(2, '0')}</span>
+                            <span className="ml-[calc(var(--tvw)*0.8)] text-[calc(var(--tvh)*2.2)] font-semibold text-slate-400">WIB</span>
                         </p>
-                        <p className="mt-[0.6vh] text-[2vh] font-medium text-slate-500">{fmtDate(now.date)}</p>
+                        <p className="mt-[calc(var(--tvh)*0.6)] text-[calc(var(--tvh)*2)] font-medium text-slate-500">{fmtDate(now.date)}</p>
                     </div>
                 </div>
             </header>
 
             {/* Penanda layar */}
-            <div className="flex items-center gap-[1vw] px-[3vw] py-[1.8vh]">
-                <div className="inline-flex rounded-[1.4vh] border border-slate-200 bg-white p-[0.5vh] shadow-sm">
+            <div className="flex flex-wrap items-center gap-[calc(var(--tvw)*1)] px-[calc(var(--tvw)*3)] py-[calc(var(--tvh)*1.8)]">
+                <div className="inline-flex rounded-[calc(var(--tvh)*1.4)] border border-slate-200 bg-white p-[calc(var(--tvh)*0.5)] shadow-sm">
                     {SCREENS.map(([k, label], i) => (
                         <button key={k} type="button" onClick={() => setScreen(i)}
-                            className={cx('rounded-[1vh] px-[1.2vw] py-[0.7vh] text-[1.7vh] font-semibold transition', i === screen ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800')}>
+                            className={cx('rounded-[calc(var(--tvh)*1)] px-[calc(var(--tvw)*1.2)] py-[calc(var(--tvh)*0.7)] text-[calc(var(--tvh)*1.7)] font-semibold transition', i === screen ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800')}>
                             {label}
                         </button>
                     ))}
                 </div>
-                <span className="h-[0.5vh] flex-1 overflow-hidden rounded-full bg-slate-200/70">
+                <span className="h-[calc(var(--tvh)*0.5)] min-w-[60px] flex-1 overflow-hidden rounded-full bg-slate-200/70">
                     {!paused && <span key={screen} className="block h-full rounded-full bg-brand-500" style={{ animation: `tv-progress ${ROTATE_MS}ms linear` }} />}
                 </span>
             </div>
 
-            <main className="min-h-0 flex-1 px-[3vw] pb-[2vh]">
+            <main className="flex-1 px-[calc(var(--tvw)*3)] pb-[calc(var(--tvh)*2)]">
                 {key === 'sekarang' && <NowGrid rows={rows} now={now} />}
                 {key === 'jadwal' && <Schedule units={units} agendas={agendas} date={now.date} nowMin={now.minutes} />}
                 {key === 'besok' && <Schedule units={units} agendas={agendas} date={addDays(now.date, 1)} nowMin={-1} />}
             </main>
 
             {/* Kaki */}
-            <footer className="flex items-center gap-[1.5vw] border-t border-slate-200/80 bg-white px-[3vw] py-[1.4vh] text-[1.6vh] text-slate-500">
+            <footer className="flex flex-wrap items-center gap-x-[calc(var(--tvw)*1.5)] gap-y-1.5 border-t border-slate-200/80 bg-white px-[calc(var(--tvw)*3)] py-[calc(var(--tvh)*1.4)] text-[calc(var(--tvh)*1.6)] text-slate-500">
                 {['kantor', 'rapat_luar', 'dinas_luar', 'cuti', 'kosong'].map((k) => (
-                    <span key={k} className="inline-flex items-center gap-[0.5vw]"><span className={cx('h-[1.2vh] w-[1.2vh] rounded-full', STATUS[k].dot)} />{STATUS[k].label}</span>
+                    <span key={k} className="inline-flex items-center gap-[calc(var(--tvw)*0.5)]"><span className={cx('h-[calc(var(--tvh)*1.2)] w-[calc(var(--tvh)*1.2)] rounded-full', STATUS[k].dot)} />{STATUS[k].label}</span>
                 ))}
                 <span className="flex-1" />
                 <span className={stale ? 'font-semibold text-red-600' : ''}>
                     {stale ? `Koneksi terputus · data terakhir ${fmtClock(generatedAt)} WIB` : `Diperbarui otomatis · ${fmtClock(generatedAt)} WIB`}
                 </span>
-                <div className={cx('flex gap-[0.5vw] transition-opacity', idle ? 'opacity-0' : 'opacity-100')}>
-                    <button type="button" onClick={() => setPaused((p) => !p)} className="rounded-lg border border-slate-200 bg-white px-[0.8vw] py-[0.5vh] font-semibold text-slate-700 hover:bg-slate-50">
+                <div className={cx('flex gap-[calc(var(--tvw)*0.5)] transition-opacity', idle ? 'opacity-0' : 'opacity-100')}>
+                    <button type="button" onClick={() => setPaused((p) => !p)} className="rounded-lg border border-slate-200 bg-white px-[calc(var(--tvw)*0.8)] py-[calc(var(--tvh)*0.5)] font-semibold text-slate-700 hover:bg-slate-50">
                         {paused ? 'Putar otomatis' : 'Jeda'}
                     </button>
-                    <button type="button" onClick={toggleFull} className="inline-flex items-center gap-[0.4vw] rounded-lg bg-brand-600 px-[0.8vw] py-[0.5vh] font-semibold text-white hover:bg-brand-700">
-                        <Icon name={full ? 'minimize' : 'maximize'} className="h-[1.8vh] w-[1.8vh]" />{full ? 'Keluar layar penuh' : 'Layar penuh'}
+                    <button type="button" onClick={toggleFull} className="inline-flex items-center gap-[calc(var(--tvw)*0.4)] rounded-lg bg-brand-600 px-[calc(var(--tvw)*0.8)] py-[calc(var(--tvh)*0.5)] font-semibold text-white hover:bg-brand-700">
+                        <Icon name={full ? 'minimize' : 'maximize'} className="h-[calc(var(--tvh)*1.8)] w-[calc(var(--tvh)*1.8)]" />{full ? 'Keluar layar penuh' : 'Layar penuh'}
                     </button>
                 </div>
             </footer>
@@ -139,7 +140,7 @@ export default function Tv({ units, agendas, generatedAt }) {
 function NowGrid({ rows, now }) {
     const cols = rows.length <= 4 ? 2 : 3;
     return (
-        <div className="grid h-full gap-[1.6vh]" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: '1fr' }}>
+        <div className="grid grid-cols-1 gap-[calc(var(--tvh)*1.6)] sm:grid-cols-2 lg:h-full lg:auto-rows-fr lg:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]" style={{ '--cols': cols }}>
             {rows.map(({ unit, list, st }) => {
                 const S = STATUS[st.code];
                 const empty = st.code === 'kosong';
@@ -147,36 +148,36 @@ function NowGrid({ rows, now }) {
                 const progress = cur ? Math.min(100, Math.max(3, ((now.minutes - cur.start) / Math.max(1, cur.end - cur.start)) * 100)) : null;
                 const next = list.find((a) => !a.slot.allDay && a.slot.start > now.minutes && !isOfficeDay(a));
                 return (
-                    <div key={unit.id} className="relative flex min-h-0 flex-col overflow-hidden rounded-[2vh] border border-slate-200/80 bg-white p-[2.2vh] shadow-[0_1px_2px_rgba(15,23,42,.04),0_12px_28px_-18px_rgba(30,64,175,.25)]">
-                        <span className={cx('absolute inset-y-0 left-0 w-[0.6vh]', S.bar)} />
-                        <div className="flex items-center gap-[1vw]">
-                            <span className="flex h-[5vh] w-[5vh] shrink-0 items-center justify-center rounded-[1.2vh] bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100">
-                                <Icon name={unitMeta(unit).icon} className="h-[2.6vh] w-[2.6vh]" strokeWidth={1.7} />
+                    <div key={unit.id} className="relative flex min-h-[150px] flex-col overflow-hidden rounded-[calc(var(--tvh)*2)] border border-slate-200/80 bg-white p-[calc(var(--tvh)*2.2)] shadow-[0_1px_2px_rgba(15,23,42,.04),0_12px_28px_-18px_rgba(30,64,175,.25)]">
+                        <span className={cx('absolute inset-y-0 left-0 w-[calc(var(--tvh)*0.6)]', S.bar)} />
+                        <div className="flex items-center gap-[calc(var(--tvw)*1)]">
+                            <span className="flex h-[calc(var(--tvh)*5)] w-[calc(var(--tvh)*5)] shrink-0 items-center justify-center rounded-[calc(var(--tvh)*1.2)] bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100">
+                                <Icon name={unitMeta(unit).icon} className="h-[calc(var(--tvh)*2.6)] w-[calc(var(--tvh)*2.6)]" strokeWidth={1.7} />
                             </span>
                             <div className="min-w-0 flex-1">
-                                <p className="truncate text-[2.4vh] font-bold leading-tight text-brand-800">{unit.official?.name ?? unit.name}</p>
-                                <p className="truncate text-[1.6vh] text-slate-500">{unit.leader_title} · {unit.name}</p>
+                                <p className="truncate text-[calc(var(--tvh)*2.4)] font-bold leading-tight text-brand-800">{unit.official?.name ?? unit.name}</p>
+                                <p className="truncate text-[calc(var(--tvh)*1.6)] text-slate-500">{unit.leader_title} · {unit.name}</p>
                             </div>
                         </div>
-                        <div className="mt-[1.8vh] flex items-center gap-[0.6vw]">
-                            <span className={cx('inline-flex items-center gap-[0.5vw] rounded-full border px-[1vw] py-[0.5vh] text-[1.8vh] font-bold', S.chip)}>
-                                <span className="relative flex h-[1.2vh] w-[1.2vh]">
+                        <div className="mt-[calc(var(--tvh)*1.8)] flex items-center gap-[calc(var(--tvw)*0.6)]">
+                            <span className={cx('inline-flex items-center gap-[calc(var(--tvw)*0.5)] rounded-full border px-[calc(var(--tvw)*1)] py-[calc(var(--tvh)*0.5)] text-[calc(var(--tvh)*1.8)] font-bold', S.chip)}>
+                                <span className="relative flex h-[calc(var(--tvh)*1.2)] w-[calc(var(--tvh)*1.2)]">
                                     {!empty && <span className={cx('absolute inline-flex h-full w-full animate-ping rounded-full opacity-60', S.dot)} />}
-                                    <span className={cx('relative inline-flex h-[1.2vh] w-[1.2vh] rounded-full', S.dot)} />
+                                    <span className={cx('relative inline-flex h-[calc(var(--tvh)*1.2)] w-[calc(var(--tvh)*1.2)] rounded-full', S.dot)} />
                                 </span>
                                 {S.label}
                             </span>
-                            {cur && <span className="text-[1.7vh] text-slate-500">s.d. <b className="font-semibold text-slate-800 tabular">{minToHm(cur.end)}</b></span>}
+                            {cur && <span className="text-[calc(var(--tvh)*1.7)] text-slate-500">s.d. <b className="font-semibold text-slate-800 tabular">{minToHm(cur.end)}</b></span>}
                         </div>
-                        <p className={cx('mt-[1vh] line-clamp-2 text-[2.3vh] font-semibold leading-snug', empty ? 'text-slate-500' : 'text-slate-900')}>{sayStatus(st)}</p>
+                        <p className={cx('mt-[calc(var(--tvh)*1)] line-clamp-2 text-[calc(var(--tvh)*2.3)] font-semibold leading-snug', empty ? 'text-slate-500' : 'text-slate-900')}>{sayStatus(st)}</p>
                         {progress !== null && (
-                            <div className="mt-[1vh] h-[0.6vh] overflow-hidden rounded-full bg-slate-100">
+                            <div className="mt-[calc(var(--tvh)*1)] h-[calc(var(--tvh)*0.6)] overflow-hidden rounded-full bg-slate-100">
                                 <div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600" style={{ width: `${progress}%` }} />
                             </div>
                         )}
-                        <div className="mt-auto border-t border-slate-100 pt-[1.2vh] text-[1.7vh] text-slate-500">
+                        <div className="mt-auto border-t border-slate-100 pt-[calc(var(--tvh)*1.2)] text-[calc(var(--tvh)*1.7)] text-slate-500">
                             {next
-                                ? <p className="truncate"><Icon name="clock" className="mr-[0.4vw] inline h-[1.8vh] w-[1.8vh] align-[-0.3vh] text-brand-500" />Berikutnya <b className="font-semibold text-slate-800 tabular">{minToHm(next.slot.start)}</b> · {next.title} · {next.location}</p>
+                                ? <p className="truncate"><Icon name="clock" className="mr-[calc(var(--tvw)*0.4)] inline h-[calc(var(--tvh)*1.8)] w-[calc(var(--tvh)*1.8)] align-[calc(var(--tvh)*-0.3)] text-brand-500" />Berikutnya <b className="font-semibold text-slate-800 tabular">{minToHm(next.slot.start)}</b> · {next.title} · {next.location}</p>
                                 : <p className="text-slate-400">{empty ? 'Agenda hari ini belum diisi' : 'Tidak ada agenda berikutnya hari ini'}</p>}
                         </div>
                     </div>
@@ -194,35 +195,35 @@ function Schedule({ units, agendas, date, nowMin }) {
     const office = units.filter((u) => u.official && agendasOn(agendas, u.official.id, date).some(isOfficeDay)).map((u) => u.name);
 
     return (
-        <div className="flex h-full flex-col">
-            <p className="mb-[1.2vh] text-[2vh] font-semibold text-slate-600">{fmtDate(date)}</p>
+        <div className="flex flex-col lg:h-full">
+            <p className="mb-[calc(var(--tvh)*1.2)] text-[calc(var(--tvh)*2)] font-semibold text-slate-600">{fmtDate(date)}</p>
             {items.length === 0 ? (
-                <div className="flex flex-1 items-center justify-center rounded-[2vh] border-2 border-dashed border-slate-200 bg-white text-[2.4vh] text-slate-400">
+                <div className="flex min-h-[200px] flex-1 items-center justify-center rounded-[calc(var(--tvh)*2)] border-2 px-4 text-center border-dashed border-slate-200 bg-white text-[calc(var(--tvh)*2.4)] text-slate-400">
                     Belum ada agenda di luar kantor pada hari ini.
                 </div>
             ) : (
-                <ol className="grid min-h-0 flex-1 content-start gap-[1.2vh] overflow-hidden" style={{ gridTemplateColumns: `repeat(${items.length > 6 ? 2 : 1}, minmax(0, 1fr))` }}>
+                <ol className="grid flex-1 grid-cols-1 content-start gap-[calc(var(--tvh)*1.2)] lg:min-h-0 lg:overflow-hidden lg:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]" style={{ '--cols': items.length > 6 ? 2 : 1 }}>
                     {items.slice(0, 14).map((a) => {
                         const live = nowMin >= 0 && !a.slot.allDay && a.slot.start <= nowMin && nowMin < a.slot.end;
                         const done = nowMin >= 0 && !a.slot.allDay && a.slot.end <= nowMin;
                         const S = STATUS[a.status];
                         return (
-                            <li key={a.id} className={cx('flex items-center gap-[1.2vw] rounded-[1.6vh] border bg-white px-[1.4vw] py-[1.2vh] shadow-sm', live ? 'border-brand-300 ring-2 ring-brand-100' : 'border-slate-200/80', done && 'opacity-50')}>
-                                <span className={cx('w-[9vw] shrink-0 text-[2.2vh] font-bold tabular', live ? 'text-brand-700' : 'text-slate-800')}>{a.slot.allDay ? 'Seharian' : timeLabel(a, date)}</span>
-                                <span className={cx('h-[4.5vh] w-[0.5vh] shrink-0 rounded-full', S.bar)} />
+                            <li key={a.id} className={cx('flex items-center gap-[calc(var(--tvw)*1.2)] rounded-[calc(var(--tvh)*1.6)] border bg-white px-[calc(var(--tvw)*1.4)] py-[calc(var(--tvh)*1.2)] shadow-sm', live ? 'border-brand-300 ring-2 ring-brand-100' : 'border-slate-200/80', done && 'opacity-50')}>
+                                <span className={cx('w-[88px] shrink-0 lg:w-[calc(var(--tvw)*9)] text-[calc(var(--tvh)*2.2)] font-bold tabular', live ? 'text-brand-700' : 'text-slate-800')}>{a.slot.allDay ? 'Seharian' : timeLabel(a, date)}</span>
+                                <span className={cx('h-[calc(var(--tvh)*4.5)] w-[calc(var(--tvh)*0.5)] shrink-0 rounded-full', S.bar)} />
                                 <div className="min-w-0 flex-1">
-                                    <p className="truncate text-[2.2vh] font-semibold text-slate-900">{a.status === 'cuti' ? 'Cuti' : a.title}</p>
-                                    <p className="truncate text-[1.7vh] text-slate-500">{a.unit.official?.name} · {a.unit.name}{a.status !== 'cuti' && ` · ${a.location}`}</p>
+                                    <p className="truncate text-[calc(var(--tvh)*2.2)] font-semibold text-slate-900">{a.status === 'cuti' ? 'Cuti' : a.title}</p>
+                                    <p className="truncate text-[calc(var(--tvh)*1.7)] text-slate-500">{a.unit.official?.name} · {a.unit.name}{a.status !== 'cuti' && ` · ${a.location}`}</p>
                                 </div>
                                 {live
-                                    ? <span className="shrink-0 rounded-full bg-brand-600 px-[0.8vw] py-[0.3vh] text-[1.5vh] font-bold text-white">Berlangsung</span>
-                                    : <span className={cx('shrink-0 rounded-full border px-[0.8vw] py-[0.3vh] text-[1.5vh] font-semibold', S.chip)}>{S.label}</span>}
+                                    ? <span className="shrink-0 rounded-full bg-brand-600 px-[calc(var(--tvw)*0.8)] py-[calc(var(--tvh)*0.3)] text-[calc(var(--tvh)*1.5)] font-bold text-white">Berlangsung</span>
+                                    : <span className={cx('shrink-0 rounded-full border px-[calc(var(--tvw)*0.8)] py-[calc(var(--tvh)*0.3)] text-[calc(var(--tvh)*1.5)] font-semibold', S.chip)}>{S.label}</span>}
                             </li>
                         );
                     })}
                 </ol>
             )}
-            {office.length > 0 && <p className="mt-[1.2vh] text-[1.7vh] text-slate-500">Di kantor seharian: <b className="font-semibold text-slate-800">{office.join(', ')}</b></p>}
+            {office.length > 0 && <p className="mt-[calc(var(--tvh)*1.2)] text-[calc(var(--tvh)*1.7)] text-slate-500">Di kantor seharian: <b className="font-semibold text-slate-800">{office.join(', ')}</b></p>}
         </div>
     );
 }

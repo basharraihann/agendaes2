@@ -76,6 +76,18 @@ export default function AgendaCalendar({ units, agendas, visibleUnits, showUnit,
         onRange?.({ start: ymd(info.start), end: ymd(addDaysDate(info.end, -1)), view: t, date: ymd(info.view.calendar.getDate()) });
     };
 
+    // Tampilan Minggu di HP bisa digeser ke samping: arahkan ke kolom hari ini (atau awal minggu).
+    const kalRef = useRef(null);
+    useEffect(() => {
+        const box = kalRef.current;
+        if (activeView !== 'timeGridWeek' || !box || box.scrollWidth <= box.clientWidth) return;
+        const id = requestAnimationFrame(() => {
+            const col = box.querySelector('.fc-col-header-cell.fc-day-today');
+            box.scrollLeft = col ? col.offsetLeft - 56 : 0;
+        });
+        return () => cancelAnimationFrame(id);
+    }, [activeView, title]);
+
     const api = () => calRef.current?.getApi();
 
     return (
@@ -97,7 +109,7 @@ export default function AgendaCalendar({ units, agendas, visibleUnits, showUnit,
                 </div>
             </div>
 
-            <div id="kal">
+            <div id="kal" ref={kalRef} className={cx(activeView === 'timeGridWeek' && 'kal-week')}>
                 <FullCalendar
                     ref={calRef}
                     plugins={[dayGridPlugin, timeGridPlugin, listPlugin, multiMonthPlugin, interactionPlugin]}

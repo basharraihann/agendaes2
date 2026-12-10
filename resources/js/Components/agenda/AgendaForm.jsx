@@ -190,9 +190,9 @@ export default function AgendaForm({ open, agenda, defaults = {}, today, onClose
 
                 {!isEdit && (n < MAX_ENTRIES ? (
                     <button type="button" onClick={add}
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 bg-white px-4 py-3 text-[13px] font-semibold text-slate-600 transition hover:border-brand-300 hover:bg-brand-50/40 hover:text-brand-700">
-                        <Icon name="plus" className="h-4 w-4" strokeWidth={2.4} />Tambah agenda lain
-                        <span className="font-normal text-slate-400">· simpan sekaligus, maks. {MAX_ENTRIES}</span>
+                        className="flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-2xl border-2 border-dashed border-slate-200 bg-white px-4 py-3 text-[13px] font-semibold text-slate-600 transition hover:border-brand-300 hover:bg-brand-50/40 hover:text-brand-700">
+                        <span className="inline-flex items-center gap-2 whitespace-nowrap"><Icon name="plus" className="h-4 w-4" strokeWidth={2.4} />Tambah agenda lain</span>
+                        <span className="whitespace-nowrap font-normal text-slate-400">· simpan sekaligus, maks. {MAX_ENTRIES}</span>
                     </button>
                 ) : (
                     <p className="text-center text-[12px] text-slate-400">Maksimal {MAX_ENTRIES} agenda sekali simpan.</p>

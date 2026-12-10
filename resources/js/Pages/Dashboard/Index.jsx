@@ -46,10 +46,10 @@ export default function Dashboard({ units, agendas, today, generatedAt }) {
     const firstName = (user?.name ?? '').replace(/^TU\s+/i, '') || 'Bapak/Ibu';
 
     const headline = inOffice === total
-        ? 'Seluruh pimpinan berada di kantor hari ini'
+        ? 'Seluruh Eselon 2 berada di kantor hari ini'
         : inOffice === 0
-            ? 'Belum ada pimpinan yang berada di kantor saat ini'
-            : `${inOffice} dari ${total} pimpinan berada di kantor`;
+            ? 'Belum ada Eselon 2 yang berada di kantor saat ini'
+            : `${inOffice} dari ${total} Eselon 2 berada di kantor`;
 
     return (
         <div className="space-y-6">

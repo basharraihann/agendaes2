@@ -86,7 +86,7 @@ export default function PublicBoard({ units, agendas, calendar, generatedAt }) {
                         <div className="min-w-0">
                             <p className="text-sm font-medium text-gray-500">{fmtDate(now.date)}</p>
                             <h1 className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
-                                {inOffice === units.length ? 'Seluruh pimpinan berada di kantor' : `${inOffice} dari ${units.length} pimpinan berada di kantor`}
+                                {inOffice === units.length ? 'Seluruh Eselon 2 berada di kantor' : `${inOffice} dari ${units.length} Eselon 2 berada di kantor`}
                             </h1>
                             <StatusBreakdown rows={rows} className="mt-3" />
                         </div>

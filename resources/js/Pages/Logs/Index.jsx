@@ -72,7 +72,7 @@ export default function Logs({ logs, units, filters, lockedUnit }) {
                                     <span className={cx('inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset', A.cls)}>
                                         <Icon name={A.icon} className="h-3 w-3" strokeWidth={2.4} />{A.label}
                                     </span>
-                                    <div className="min-w-0 flex-1">
+                                    <div className="order-last min-w-0 basis-full sm:order-none sm:basis-0 sm:flex-1">
                                         <p className="text-[13.5px] font-semibold text-slate-900">
                                             {s.status === 'cuti' ? 'Cuti' : s.title}
                                             {s.meeting_uid && <span className="ml-1.5 rounded bg-brand-50 px-1.5 py-0.5 text-[10.5px] font-semibold text-brand-700">rapat Sesmenko</span>}
@@ -81,7 +81,7 @@ export default function Logs({ logs, units, filters, lockedUnit }) {
                                             {[l.unit, l.official].filter(Boolean).join(' · ')} · {when(s)}{s.status !== 'cuti' && s.location && s.location !== '-' ? ` · ${s.location}` : ''}
                                         </p>
                                     </div>
-                                    <p className="text-right text-[11.5px] leading-snug text-slate-500">
+                                    <p className="ml-auto text-right text-[11.5px] leading-snug text-slate-500">
                                         <b className="block font-semibold text-slate-700">{l.user}</b>{fmtAt(l.at)}
                                     </p>
                                 </div>

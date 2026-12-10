@@ -148,7 +148,19 @@ html, body { background: var(--color-canvas); color: #0f172a; -webkit-tap-highli
     #kal .fc-daygrid-day-frame { min-height: 70px; }
     #kal .fc-daygrid-event { margin: 1px 2px 0; }
     .ev-jam { display: none; }
+    /* Bulan di HP: judul agenda satu baris terpotong, bukan pecah per huruf */
+    #kal .fc-dayGridMonth-view .ev-card { padding: .1rem .25rem; }
+    #kal .fc-dayGridMonth-view .ev-ttl { font-size: .6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+    #kal .fc-dayGridMonth-view .ev-ttl b { font-weight: 700; opacity: 1; }
+    /* Minggu di HP: geser ke samping supaya kolom hari tetap terbaca */
+    #kal.kal-week { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    #kal.kal-week .fc { min-width: 680px; }
+    #kal .fc-timegrid-event .ev-ttl { overflow-wrap: break-word; }
 }
+
+/* Mode layar TV: ukuran mengikuti layar (vh/vw) di layar lebar; di HP/tablet pakai ukuran tetap dan halaman bisa digulir. */
+.tv { --tvh: 1vh; --tvw: 1vw; }
+@media (max-width: 1023px) { .tv { --tvh: 7.5px; --tvw: 4px; } }
 
 /* Halaman login di layar pendek: judul panel sedikit diperkecil. */
 @media (max-height: 660px) { .login-copy h2 { font-size: 24px; } .login-copy p { font-size: 13px; } }
