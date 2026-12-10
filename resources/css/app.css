@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+@source '../**/*.{js,jsx}';
+
+/*
+ * Gaya mengikuti aplikasi SPJ MKDI:
+ * Figtree, latar abu muda, kartu putih bertepi tipis.
+ * Warna utama biru (tombol, menu aktif), aksen oranye (sorotan, "sekarang", ikon penting).
+ */
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --color-brand-50: #eff6ff;
+    --color-brand-100: #dbeafe;
+    --color-brand-200: #bfdbfe;
+    --color-brand-500: #3b82f6;
+    --color-brand-600: #2563eb;
+    --color-brand-700: #1d4ed8;
+    --color-brand-800: #1e40af;
+    --color-brand-900: #1e3a8a;
+    --color-accent-50: #fff7ed;
+    --color-accent-100: #ffedd5;
+    --color-accent-200: #fed7aa;
+    --color-accent-400: #fb923c;
+    --color-accent-500: #f97316;
+    --color-accent-600: #ea580c;
+    --color-accent-700: #c2410c;
+    --color-canvas: #f7f8f9;
+}
+
+html, body { background: var(--color-canvas); color: #0f172a; -webkit-tap-highlight-color: transparent; }
+@layer base {
+    input, select, textarea, button { font: inherit; }
+}
+.tabular { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+/* Gradasi menu aktif (biru → indigo) dan aksen (amber → oranye), sama seperti SPJ */
+.bg-brand-gradient { background-image: linear-gradient(to right, #2563eb, #4f46e5); }
+.bg-accent-gradient { background-image: linear-gradient(135deg, #fbbf24, #f97316); }
+.shadow-soft { box-shadow: 0 1px 2px rgb(15 23 42 / .04), 0 4px 16px -8px rgb(15 23 42 / .08); }
+
+/* Arsiran untuk jam di luar jam kerja di kalender */
+.bg-hatch { background-image: repeating-linear-gradient(135deg, rgb(15 23 42 / .035) 0 6px, transparent 6px 12px); }
+.scrollbar-thin { scrollbar-width: thin; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes pop-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.animate-pop-in { animation: pop-in .18s ease-out; }
+
+/* ================= Kalender (FullCalendar), gaya mengikuti kalender Disposisi SPJ ================= */
+/* Warna status: satu keluarga biru, cuti abu, belum diisi oranye. */
+.w-kantor     { --c-bg: #ecfdf5; --c-bd: #a7f3d0; --c-tx: #065f46; --c-dot: #10b981; }
+.w-rapat_luar { --c-bg: #eff6ff; --c-bd: #bfdbfe; --c-tx: #1e40af; --c-dot: #3b82f6; }
+.w-dinas_luar { --c-bg: #f5f3ff; --c-bd: #ddd6fe; --c-tx: #5b21b6; --c-dot: #8b5cf6; }
+.w-cuti       { --c-bg: #fff1f2; --c-bd: #fecdd3; --c-tx: #9f1239; --c-dot: #f43f5e; }
+.rp-item { border-left-color: var(--c-dot) !important; }
+
+.kb {
+    gap: .35rem;
+    display: inline-flex; align-items: center; justify-content: center; height: 2rem; padding: 0 .75rem;
+    border: 1px solid #e2e8f0; background: #fff; border-radius: .6rem; font-size: .75rem; font-weight: 500; color: #334155;
+    transition: background .15s;
+}
+.kb:hover { background: #f8fafc; }
+
+.seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #e2e8f0; border-radius: .7rem; background: #fff; }
+.seg button { padding: .3rem .7rem; border-radius: .5rem; font-size: .65rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #64748b; transition: color .15s, background .15s; }
+.seg button:hover { color: #0f172a; }
+.seg button.aktif { background: #ea580c; color: #fff; }
+
+#kal {
+    --fc-border-color: #eef2f7; --fc-today-bg-color: #f8fbff; --fc-page-bg-color: #fff;
+    --fc-neutral-bg-color: #f8fafc; --fc-now-indicator-color: #f97316; --fc-list-event-hover-bg-color: #f8fbff;
+    font-size: 11.5px;
+}
+#kal .fc-scrollgrid { border-radius: .75rem; overflow: hidden; }
+#kal .fc-event { cursor: pointer; }
+#kal a { text-decoration: none; }
+#kal .fc-col-header-cell-cushion { padding: .45rem .15rem; font-weight: 600; color: #64748b; font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; }
+.dh { display: inline-flex; flex-direction: column; align-items: center; padding: .15rem .55rem; border-radius: .8rem; }
+.dh-n { font-size: .6rem; color: #64748b; font-weight: 600; }
+.dh-d { font-size: .95rem; font-weight: 700; color: #0f172a; line-height: 1.15; text-transform: none; letter-spacing: 0; }
+#kal .fc-day-today .dh { background: #dbeafe; }
+#kal .fc-day-today .dh-n, #kal .fc-day-today .dh-d { color: #1d4ed8; }
+
+/* Bulan */
+#kal .fc-daygrid-day-frame { min-height: 76px; }
+#kal .fc-daygrid-day-top { justify-content: center; }
+#kal .fc-daygrid-day-number { font-size: .8rem; font-weight: 600; color: #1e293b; padding: .3rem 0 .1rem; font-variant-numeric: tabular-nums; }
+#kal .fc-day-other .fc-daygrid-day-number { color: #cbd5e1; }
+#kal .fc-daygrid-day.fc-day-today { background: #f5f9ff; box-shadow: inset 0 3px 0 #2563eb; }
+#kal .fc-day-today .fc-daygrid-day-number { color: #2563eb; }
+#kal .fc-daygrid-event { margin: 2px 5px 0; padding: 0; white-space: normal; }
+#kal .fc-daygrid-dot-event .fc-daygrid-event-dot { display: none; }
+#kal .fc-daygrid-more-link { font-size: .7rem; color: #2563eb; font-weight: 600; margin: 2px 7px; }
+#kal .fc-daygrid-day:hover { background-color: #fafcff; }
+
+/* Hari / Minggu */
+#kal .fc-timegrid-slot { height: 1.75rem; }
+#kal .fc-timegrid-slot-label-cushion, #kal .fc-timegrid-axis-cushion { font-size: .68rem; color: #94a3b8; }
+#kal .fc-timegrid-event { padding: 0; box-shadow: none; }
+#kal .fc-timegrid-now-indicator-arrow { border-color: #f97316; }
+
+/* Daftar */
+#kal .fc-list { border-radius: .75rem; overflow: hidden; }
+#kal .fc-list-day-cushion { background: #f5f9ff; }
+#kal .fc-list-day-text, #kal .fc-list-day-side-text { color: #1e3a8a; font-weight: 600; }
+#kal .fc-list-event.ev { background: transparent !important; border: 0 !important; }
+#kal .fc-list-event-dot { border-color: var(--c-dot) !important; }
+#kal .fc-list-event-title, #kal .fc-list-event-time { color: #0f172a; font-size: .8rem; }
+#kal .fc-list-empty { background: #fff; color: #94a3b8; }
+
+/* Tahun */
+#kal .fc-multimonth { border: 0; }
+#kal .fc-multimonth-title { font-size: .85rem; color: #1e3a8a; text-transform: capitalize; padding: .6rem 0 .4rem; }
+#kal .fc-multimonth .fc-daygrid-day-number { font-size: .7rem; padding: .15rem 0; }
+#kal .fc-multimonth .fc-daygrid-day-frame { min-height: 0; }
+#kal .fc-multimonth .fc-daygrid-day.fc-day-today { box-shadow: none; }
+#kal .fc-multimonth .fc-daygrid-event { margin: 1px 2px 0; }
+#kal .fc-multimonth .fc-daygrid-event.ev { height: 4px; border-radius: 2px; background: var(--c-dot) !important; border: 0 !important; overflow: hidden; }
+#kal .fc-multimonth .fc-daygrid-event.ev .fc-event-main { display: none; }
+#kal .fc-multimonth .fc-daygrid-more-link { font-size: .6rem; margin: 0 2px; }
+
+/* Kartu event */
+#kal .fc-daygrid-event.ev, #kal .fc-timegrid-event.ev {
+    background: var(--c-bg) !important; border: 1px solid var(--c-bd) !important; border-left: 3px solid var(--c-dot) !important;
+    color: var(--c-tx) !important; border-radius: 8px;
+}
+#kal .ev .fc-event-main { color: inherit !important; padding: 0; }
+.ev-card { display: flex; flex-direction: column; gap: .1rem; height: 100%; min-width: 0; overflow: hidden; padding: .2rem .35rem; }
+.ev-ttl { font-size: .7rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.ev-ttl b { font-weight: 700; opacity: .75; }
+.ev-jam { font-size: .62rem; font-variant-numeric: tabular-nums; opacity: .8; overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+    #kal .fc-daygrid-day-frame { min-height: 70px; }
+    #kal .fc-daygrid-event { margin: 1px 2px 0; }
+    .ev-jam { display: none; }
+}
+
+/* Halaman login di layar pendek: judul panel sedikit diperkecil. */
+@media (max-height: 660px) { .login-copy h2 { font-size: 24px; } .login-copy p { font-size: 13px; } }

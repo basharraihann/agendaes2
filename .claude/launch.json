@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "agendaes2",
+      "runtimeExecutable": "C:/laragon/bin/php/php-8.3.28-Win32-vs16-x64/php.exe",
+      "runtimeArgs": ["artisan", "serve", "--port=8077"],
+      "port": 8077
+    }
+  ]
+}

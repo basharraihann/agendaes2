@@ -1,0 +1,63 @@
+<?php
+
+/*
+ * Pesan validasi bahasa Indonesia (formal). Dipakai bila controller tidak memberi pesan khusus.
+ */
+return [
+    'accepted' => ':Attribute harus disetujui.',
+    'after' => ':Attribute harus setelah :date.',
+    'after_or_equal' => ':Attribute tidak boleh sebelum :date.',
+    'alpha_dash' => ':Attribute hanya boleh berisi huruf, angka, tanda minus, dan garis bawah.',
+    'array' => ':Attribute tidak valid.',
+    'before' => ':Attribute harus sebelum :date.',
+    'before_or_equal' => ':Attribute tidak boleh setelah :date.',
+    'boolean' => ':Attribute tidak valid.',
+    'confirmed' => 'Konfirmasi :attribute tidak sesuai.',
+    'date' => ':Attribute bukan tanggal yang valid.',
+    'date_format' => 'Format :attribute tidak sesuai (:format).',
+    'different' => ':Attribute dan :other harus berbeda.',
+    'email' => ':Attribute harus berupa alamat email yang valid.',
+    'exists' => ':Attribute yang dipilih tidak ditemukan.',
+    'in' => ':Attribute yang dipilih tidak valid.',
+    'integer' => ':Attribute harus berupa bilangan bulat.',
+    'max' => [
+        'numeric' => ':Attribute tidak boleh lebih dari :max.',
+        'string' => ':Attribute tidak boleh lebih dari :max karakter.',
+        'array' => ':Attribute tidak boleh lebih dari :max item.',
+    ],
+    'min' => [
+        'numeric' => ':Attribute minimal :min.',
+        'string' => ':Attribute minimal :min karakter.',
+        'array' => ':Attribute minimal :min item.',
+    ],
+    'not_in' => ':Attribute yang dipilih tidak valid.',
+    'numeric' => ':Attribute harus berupa angka.',
+    'regex' => 'Format :attribute tidak valid.',
+    'required' => ':Attribute wajib diisi.',
+    'required_if' => ':Attribute wajib diisi apabila :other adalah :value.',
+    'required_with' => ':Attribute wajib diisi apabila :values diisi.',
+    'same' => ':Attribute dan :other harus sama.',
+    'string' => ':Attribute harus berupa teks.',
+    'unique' => ':Attribute sudah digunakan.',
+
+    'attributes' => [
+        'title' => 'kegiatan',
+        'location' => 'lokasi',
+        'status' => 'posisi pimpinan',
+        'start_date' => 'tanggal mulai',
+        'end_date' => 'tanggal selesai',
+        'start_time' => 'jam mulai',
+        'end_time' => 'jam selesai',
+        'date' => 'tanggal',
+        'name' => 'nama',
+        'full_name' => 'nama lengkap unit',
+        'leader_title' => 'sebutan pimpinan',
+        'official_name' => 'nama pejabat',
+        'official_title' => 'jabatan lengkap',
+        'sort_order' => 'urutan',
+        'username' => 'nama pengguna',
+        'password' => 'kata sandi',
+        'role' => 'peran',
+        'unit_id' => 'unit',
+    ],
+];
