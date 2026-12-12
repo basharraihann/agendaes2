@@ -1,0 +1,60 @@
+/*
+ * Motion (gerak) — diambil dari SPJ MKDI (css/spj-ui.css), disesuaikan untuk React/Inertia.
+ * Atribut data-gerak dipasang dan dilepas otomatis oleh public/js/gerak.js.
+ * Matikan per bagian: tambahkan atribut data-tanpa-gerak.
+ */
+
+/* Garis loading saat pindah halaman: gradasi biru -> ungu */
+#nprogress .bar { height: 2px !important; background: linear-gradient(90deg, #1d4ed8, #6366f1 55%, #8b5cf6) !important; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    :root { --gerak-kurva: cubic-bezier(.16, 1, .3, 1); --gerak-durasi: .9s; --gerak-jeda: 80ms; }
+
+    @keyframes gerak-naik { from { opacity: 0; transform: translateY(18px); } }
+    @keyframes gerak-sorot { from { opacity: 0; transform: translateY(28px); } }
+    @keyframes gerak-tumbuh { from { transform: scaleX(0); } }
+    @keyframes gerak-muncul { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+    @keyframes gerak-pudar { from { opacity: 0; transform: translateY(6px); } }
+    @keyframes gerak-halaman { from { opacity: 0; } }
+    @keyframes gerak-kartu { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+
+    /* "backwards": setelah selesai tidak ada transform tersisa (dropdown, modal, hover tetap normal) */
+    [data-gerak="tumpuk"] > * { animation: gerak-naik var(--gerak-durasi) var(--gerak-kurva) backwards; }
+    [data-gerak="tumpuk"] > :nth-child(2) { animation-delay: calc(var(--gerak-jeda) * 1); }
+    [data-gerak="tumpuk"] > :nth-child(3) { animation-delay: calc(var(--gerak-jeda) * 2); }
+    [data-gerak="tumpuk"] > :nth-child(4) { animation-delay: calc(var(--gerak-jeda) * 3); }
+    [data-gerak="tumpuk"] > :nth-child(5) { animation-delay: calc(var(--gerak-jeda) * 4); }
+    [data-gerak="tumpuk"] > :nth-child(6) { animation-delay: calc(var(--gerak-jeda) * 5); }
+    [data-gerak="tumpuk"] > :nth-child(7) { animation-delay: calc(var(--gerak-jeda) * 6); }
+    [data-gerak="tumpuk"] > :nth-child(8) { animation-delay: calc(var(--gerak-jeda) * 7); }
+    [data-gerak="tumpuk"] > :nth-child(9) { animation-delay: calc(var(--gerak-jeda) * 8); }
+    [data-gerak="tumpuk"] > :nth-child(10) { animation-delay: calc(var(--gerak-jeda) * 9); }
+    [data-gerak="tumpuk"] > :nth-child(11) { animation-delay: calc(var(--gerak-jeda) * 10); }
+    [data-gerak="tumpuk"] > :nth-child(n+12) { animation-delay: calc(var(--gerak-jeda) * 11); }
+
+    [data-gerak="sorot"] { animation: gerak-sorot 1.1s var(--gerak-kurva) backwards; }
+    /* Wadah kalender: cukup memudar, supaya posisi elemen di dalamnya tidak bergeser */
+    [data-gerak="pudar"] { animation: gerak-halaman .7s ease-out backwards; }
+
+    [data-gerak="baris"] > tr { animation: gerak-pudar .8s var(--gerak-kurva) backwards; }
+    [data-gerak="baris"] > tr:nth-child(2) { animation-delay: 50ms; }
+    [data-gerak="baris"] > tr:nth-child(3) { animation-delay: 100ms; }
+    [data-gerak="baris"] > tr:nth-child(4) { animation-delay: 150ms; }
+    [data-gerak="baris"] > tr:nth-child(5) { animation-delay: 200ms; }
+    [data-gerak="baris"] > tr:nth-child(6) { animation-delay: 250ms; }
+    [data-gerak="baris"] > tr:nth-child(7) { animation-delay: 300ms; }
+    [data-gerak="baris"] > tr:nth-child(8) { animation-delay: 350ms; }
+    [data-gerak="baris"] > tr:nth-child(9) { animation-delay: 400ms; }
+    [data-gerak="baris"] > tr:nth-child(10) { animation-delay: 450ms; }
+    [data-gerak="baris"] > tr:nth-child(n+11) { animation-delay: 500ms; }
+    [data-gerak="baris"] > tr:nth-child(n+16) { animation: none; }
+
+    [data-gerak="bar"] { transform-origin: left; animation: gerak-tumbuh 1.5s var(--gerak-kurva) .3s backwards; }
+    [data-gerak="kartu"] { animation: gerak-kartu .5s cubic-bezier(.32, .72, 0, 1) backwards; }
+
+    /* Ditahan sampai terlihat di layar */
+    [data-gerak-tunggu], [data-gerak-tunggu] > * { animation-play-state: paused !important; }
+
+    /* Notifikasi (toast) pojok kanan atas */
+    div.fixed.right-4.top-4.z-\[60\] { animation: gerak-muncul .7s var(--gerak-kurva) backwards; }
+}

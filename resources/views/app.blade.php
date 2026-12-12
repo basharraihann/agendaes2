@@ -31,8 +31,10 @@
     @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     @inertiaHead
+    <link rel="stylesheet" href="{{ asset('css/gerak.css') }}?v={{ filemtime(public_path('css/gerak.css')) }}">
 </head>
 <body class="antialiased">
     @inertia
+    <script src="{{ asset('js/gerak.js') }}?v={{ filemtime(public_path('js/gerak.js')) }}"></script>
 </body>
 </html>
